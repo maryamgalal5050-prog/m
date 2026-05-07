@@ -1,0 +1,3961 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="root">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedShare — منصة تبادل الأدوية والتبرع بالدم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ══════════════════════════════════════
+   DESIGN SYSTEM — Medical White + Blue
+══════════════════════════════════════ */
+        
+        :root {
+            --blue: #1565C0;
+            --blue-m: #1976D2;
+            --blue-l: #42A5F5;
+            --blue-xl: #E3F2FD;
+            --blue-g: rgba(21, 101, 192, .15);
+            --red: #C62828;
+            --red-m: #E53935;
+            --red-l: #EF9A9A;
+            --red-g: rgba(198, 40, 40, .12);
+            --green: #2E7D32;
+            --green-l: #66BB6A;
+            --amber: #F57F17;
+            --amber-l: #FFD54F;
+            --white: #FFFFFF;
+            --off: #F8FAFD;
+            --gray-50: #F5F7FA;
+            --gray-100: #EEF2F7;
+            --gray-200: #DDE3ED;
+            --gray-300: #BCC5D6;
+            --gray-500: #6B7A99;
+            --gray-700: #374151;
+            --gray-900: #111827;
+            --shadow-s: 0 1px 3px rgba(0, 0, 0, .08), 0 1px 2px rgba(0, 0, 0, .06);
+            --shadow-m: 0 4px 16px rgba(21, 101, 192, .1), 0 2px 4px rgba(0, 0, 0, .06);
+            --shadow-l: 0 12px 40px rgba(21, 101, 192, .14), 0 4px 8px rgba(0, 0, 0, .08);
+            --r: 10px;
+            --r2: 16px;
+            --r3: 22px;
+        }
+        
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            overflow-x: hidden;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--blue-l);
+            border-radius: 3px;
+        }
+        /* ── TYPOGRAPHY ── */
+        
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            font-weight: 700;
+        }
+        
+        .display {
+            font-size: clamp(36px, 5vw, 62px);
+            line-height: 1.08;
+            letter-spacing: -.03em;
+        }
+        
+        .heading {
+            font-size: clamp(22px, 3vw, 32px);
+            line-height: 1.2;
+        }
+        
+        .sub {
+            color: var(--gray-500);
+            line-height: 1.85;
+            font-size: 15px;
+        }
+        /* ── LAYOUT ── */
+        
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+        
+        .page {
+            display: none;
+            min-height: 100vh;
+        }
+        
+        .page.on {
+            display: block;
+        }
+        /* ── NAV ── */
+        
+        #nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            height: 64px;
+            background: rgba(255, 255, 255, .95);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, .06);
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--blue), var(--blue-m));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            box-shadow: 0 2px 8px var(--blue-g);
+        }
+        
+        .brand-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+        
+        .brand-name span {
+            color: var(--blue-m);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2px;
+        }
+        
+        .nl {
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-500);
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            transition: all .2s;
+        }
+        
+        .nl:hover,
+        .nl.on {
+            color: var(--blue);
+            background: var(--blue-xl);
+        }
+        
+        .nav-r {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .lang-btn {
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--gray-200);
+            background: #fff;
+            color: var(--gray-500);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .lang-btn:hover {
+            border-color: var(--blue-l);
+            color: var(--blue);
+        }
+        
+        .nav-login {
+            padding: 9px 22px;
+            border-radius: 9px;
+            background: var(--blue);
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all .25s;
+        }
+        
+        .nav-login:hover {
+            background: var(--blue-m);
+            box-shadow: var(--shadow-m);
+        }
+        
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px 6px 8px;
+            border-radius: 50px;
+            border: 1px solid var(--gray-200);
+            background: #fff;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .user-av {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), var(--blue-l));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        /* ── BUTTONS ── */
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 24px;
+            border-radius: var(--r);
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all .25s;
+        }
+        
+        .btn-primary {
+            background: var(--blue);
+            color: #fff;
+        }
+        
+        .btn-primary:hover {
+            background: var(--blue-m);
+            box-shadow: var(--shadow-m);
+            transform: translateY(-1px);
+        }
+        
+        .btn-danger {
+            background: var(--red-m);
+            color: #fff;
+        }
+        
+        .btn-danger:hover {
+            background: var(--red);
+            box-shadow: 0 4px 16px var(--red-g);
+            transform: translateY(-1px);
+        }
+        
+        .btn-outline {
+            background: #fff;
+            border: 1.5px solid var(--gray-200);
+            color: var(--gray-700);
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--blue-l);
+            color: var(--blue);
+            background: var(--blue-xl);
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            color: var(--blue);
+        }
+        
+        .btn-ghost:hover {
+            background: var(--blue-xl);
+        }
+        
+        .btn-lg {
+            padding: 14px 32px;
+            font-size: 15px;
+            border-radius: 12px;
+        }
+        
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .btn-sm {
+            padding: 7px 16px;
+            font-size: 12px;
+            border-radius: 8px;
+        }
+        /* ── FORM ── */
+        
+        .fgroup {
+            margin-bottom: 18px;
+        }
+        
+        .flbl {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gray-700);
+            margin-bottom: 7px;
+            letter-spacing: .02em;
+        }
+        
+        .finput {
+            width: 100%;
+            padding: 11px 14px;
+            background: #fff;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--r);
+            color: var(--gray-900);
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: all .22s;
+        }
+        
+        .finput::placeholder {
+            color: var(--gray-300);
+        }
+        
+        .finput:focus {
+            border-color: var(--blue-m);
+            box-shadow: 0 0 0 3px rgba(21, 101, 192, .1);
+        }
+        
+        .finput-wrap {
+            position: relative;
+        }
+        
+        .finput-wrap .finput {
+            padding-right: 42px;
+        }
+        
+        .ficon {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: var(--gray-300);
+        }
+        
+        .finput:focus+.ficon,
+        .ficon.focus {
+            color: var(--blue-m);
+        }
+        
+        select.finput {
+            cursor: pointer;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        
+        .form-row.three {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+        
+        .full {
+            grid-column: 1/-1;
+        }
+        /* ── CARDS ── */
+        
+        .card {
+            background: #fff;
+            border-radius: var(--r2);
+            border: 1px solid var(--gray-100);
+            box-shadow: var(--shadow-s);
+        }
+        
+        .card-body {
+            padding: 24px;
+        }
+        
+        .card-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-header h4 {
+            font-size: 15px;
+            font-weight: 700;
+        }
+        /* ── BADGE ── */
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        .badge-blue {
+            background: var(--blue-xl);
+            color: var(--blue);
+        }
+        
+        .badge-red {
+            background: #FFEBEE;
+            color: var(--red-m);
+        }
+        
+        .badge-green {
+            background: #E8F5E9;
+            color: var(--green);
+        }
+        
+        .badge-amber {
+            background: #FFF8E1;
+            color: var(--amber);
+        }
+        
+        .bdot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: .5;
+                transform: scale(.7);
+            }
+        }
+        /* ── DIVIDER ── */
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--gray-300);
+            margin: 14px 0;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--gray-200);
+        }
+        /* ── TABS ── */
+        
+        .tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 2px solid var(--gray-100);
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-500);
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all .2s;
+        }
+        
+        .tab.on,
+        .tab:hover {
+            color: var(--blue);
+            border-bottom-color: var(--blue);
+        }
+        /* ── ALERTS ── */
+        
+        .alert {
+            padding: 12px 16px;
+            border-radius: var(--r);
+            font-size: 13px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        
+        .alert-info {
+            background: var(--blue-xl);
+            border: 1px solid rgba(21, 101, 192, .2);
+            color: var(--blue);
+        }
+        
+        .alert-danger {
+            background: #FFEBEE;
+            border: 1px solid rgba(198, 40, 40, .2);
+            color: var(--red);
+        }
+        /* ── FADE-IN ── */
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+        
+        .anim {
+            animation: fadeUp .5s ease both;
+        }
+        
+        .anim-d1 {
+            animation-delay: .08s;
+        }
+        
+        .anim-d2 {
+            animation-delay: .16s;
+        }
+        
+        .anim-d3 {
+            animation-delay: .24s;
+        }
+        /* ═══════════════════════════════
+   HERO / LANDING
+═══════════════════════════════ */
+        
+        .hero-section {
+            padding: 100px 0 60px;
+            background: linear-gradient(160deg, #fff 0%, var(--gray-50) 100%);
+        }
+        
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 480px;
+            gap: 64px;
+            align-items: center;
+        }
+        
+        .hero-left {}
+        
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 50px;
+            background: var(--blue-xl);
+            border: 1px solid rgba(21, 101, 192, .2);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--blue);
+            margin-bottom: 22px;
+        }
+        
+        .hero-title {
+            margin-bottom: 18px;
+        }
+        
+        .hero-title .accent {
+            color: var(--blue-m);
+        }
+        
+        .hero-title .danger {
+            color: var(--red-m);
+        }
+        
+        .hero-p {
+            margin-bottom: 32px;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .hero-trust {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--gray-500);
+            font-weight: 600;
+        }
+        /* Hero visual card */
+        
+        .hero-visual {
+            position: relative;
+        }
+        
+        .hero-card-main {
+            border-radius: var(--r3);
+            overflow: hidden;
+            box-shadow: var(--shadow-l);
+        }
+        
+        .hc-top {
+            background: linear-gradient(135deg, var(--blue), #0D47A1);
+            padding: 24px;
+            color: #fff;
+        }
+        
+        .hc-top-label {
+            font-size: 11px;
+            opacity: .7;
+            margin-bottom: 8px;
+            font-weight: 600;
+            letter-spacing: .05em;
+        }
+        
+        .hc-top-val {
+            font-size: 28px;
+            font-weight: 900;
+        }
+        
+        .hc-top-sub {
+            font-size: 12px;
+            opacity: .8;
+            margin-top: 4px;
+        }
+        
+        .hc-body {
+            background: #fff;
+            padding: 20px;
+        }
+        
+        .hc-stat-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .hc-stat {
+            flex: 1;
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: var(--r);
+            text-align: center;
+        }
+        
+        .hc-stat-n {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--blue);
+        }
+        
+        .hc-stat-l {
+            font-size: 11px;
+            color: var(--gray-500);
+            margin-top: 2px;
+        }
+        
+        .hc-alerts {}
+        
+        .hc-alert-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: var(--r);
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+        
+        .hc-alert-red {
+            background: #FFEBEE;
+        }
+        
+        .hc-alert-blue {
+            background: var(--blue-xl);
+        }
+        
+        .hc-alert-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .dot-red {
+            background: var(--red-m);
+        }
+        
+        .dot-blue {
+            background: var(--blue-m);
+        }
+        /* Floating cards */
+        
+        .float-card {
+            position: absolute;
+            background: #fff;
+            border-radius: var(--r2);
+            padding: 14px 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
+            border: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 180px;
+        }
+        
+        .fc-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        
+        .fc-tit {
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        .fc-sub {
+            font-size: 11px;
+            color: var(--gray-500);
+        }
+        
+        .fc-1 {
+            top: -20px;
+            left: -40px;
+            animation: floatA 4s ease-in-out infinite;
+        }
+        
+        .fc-2 {
+            bottom: -16px;
+            right: -24px;
+            animation: floatB 4s ease-in-out infinite;
+        }
+        
+        @keyframes floatA {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+        
+        @keyframes floatB {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(6px);
+            }
+        }
+        /* ── HOW SECTION ── */
+        
+        .how-section {
+            padding: 72px 0;
+            background: #fff;
+        }
+        
+        .section-eyebrow {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        
+        .section-sub {
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto 48px;
+        }
+        
+        .how-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            position: relative;
+        }
+        
+        .how-steps::before {
+            content: '';
+            position: absolute;
+            top: 36px;
+            right: 25%;
+            left: 25%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--blue-xl), var(--blue), var(--blue-xl));
+        }
+        
+        .how-step {
+            text-align: center;
+            padding: 0 24px;
+            position: relative;
+        }
+        
+        .step-circle {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--blue);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin: 0 auto 20px;
+            box-shadow: 0 4px 16px var(--blue-g);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-num {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 22px;
+            height: 22px;
+            background: #fff;
+            border: 2px solid var(--blue);
+            border-radius: 50%;
+            font-size: 10px;
+            font-weight: 900;
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .step-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .step-desc {
+            font-size: 13px;
+            color: var(--gray-500);
+            line-height: 1.7;
+        }
+        /* ── FEATURES ── */
+        
+        .features-section {
+            padding: 72px 0;
+            background: var(--gray-50);
+        }
+        
+        .feat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        
+        .feat-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 22px;
+            background: #fff;
+            border-radius: var(--r2);
+            border: 1px solid var(--gray-100);
+            box-shadow: var(--shadow-s);
+            transition: all .28s;
+        }
+        
+        .feat-card:hover {
+            border-color: rgba(21, 101, 192, .2);
+            box-shadow: var(--shadow-m);
+            transform: translateY(-3px);
+        }
+        
+        .feat-ic {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        
+        .fi-blue {
+            background: var(--blue-xl);
+        }
+        
+        .fi-red {
+            background: #FFEBEE;
+        }
+        
+        .fi-green {
+            background: #E8F5E9;
+        }
+        
+        .fi-amber {
+            background: #FFF8E1;
+        }
+        
+        .feat-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .feat-desc {
+            font-size: 13px;
+            color: var(--gray-500);
+            line-height: 1.65;
+        }
+        /* ── STATS SECTION ── */
+        
+        .stats-section {
+            padding: 56px 0;
+            background: linear-gradient(135deg, var(--blue), #0D47A1);
+            color: #fff;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: rgba(255, 255, 255, .15);
+        }
+        
+        .stat-box {
+            background: transparent;
+            padding: 28px;
+            text-align: center;
+        }
+        
+        .stat-num {
+            font-size: 38px;
+            font-weight: 900;
+            color: #fff;
+        }
+        
+        .stat-lbl {
+            font-size: 13px;
+            opacity: .8;
+            margin-top: 4px;
+        }
+        /* ── CTA ── */
+        
+        .cta-section {
+            padding: 80px 0;
+            background: #fff;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            margin-bottom: 14px;
+        }
+        
+        .cta-section p {
+            margin-bottom: 32px;
+        }
+        
+        .cta-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        /* ═══════════════════════════════
+   LOGIN / REGISTER
+═══════════════════════════════ */
+        
+        #p-login {
+            background: var(--gray-50);
+            padding-top: 64px;
+        }
+        
+        .auth-shell {
+            min-height: calc(100vh - 64px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        
+        .auth-grid {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 60px;
+            max-width: 900px;
+            width: 100%;
+            align-items: center;
+        }
+        
+        .auth-left h2 {
+            margin-bottom: 14px;
+        }
+        
+        .auth-left p {
+            margin-bottom: 32px;
+        }
+        
+        .auth-points {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .auth-pt {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .auth-pt-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        
+        .auth-pt-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+        
+        .auth-pt-desc {
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+        
+        .auth-card {
+            box-shadow: var(--shadow-l);
+        }
+        
+        .auth-tabs {
+            display: flex;
+            padding: 6px;
+            background: var(--gray-50);
+            border-bottom: 1px solid var(--gray-100);
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all .22s;
+        }
+        
+        .auth-tab.on {
+            background: #fff;
+            color: var(--blue);
+            box-shadow: var(--shadow-s);
+        }
+        
+        .auth-tab:not(.on) {
+            background: transparent;
+            color: var(--gray-500);
+        }
+        
+        .auth-body {
+            padding: 28px;
+        }
+        
+        .type-sel {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+        
+        .type-opt {
+            padding: 12px 8px;
+            border-radius: var(--r);
+            border: 1.5px solid var(--gray-200);
+            background: #fff;
+            color: var(--gray-500);
+            font-family: 'Cairo', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .22s;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .type-opt span:first-child {
+            font-size: 22px;
+        }
+        
+        .type-opt:hover,
+        .type-opt.on {
+            border-color: var(--blue-m);
+            background: var(--blue-xl);
+            color: var(--blue);
+        }
+        /* ═══════════════════════════════
+   DASHBOARD
+═══════════════════════════════ */
+        
+        #p-dash {
+            background: var(--gray-50);
+            padding-top: 64px;
+        }
+        
+        .dash-wrap {
+            padding: 30px 32px;
+        }
+        
+        .dash-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 26px;
+        }
+        
+        .dash-head-left h2 {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+        
+        .dash-head-left p {
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+        
+        .dash-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .notif-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--r);
+            border: 1.5px solid var(--gray-200);
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .notif-dot {
+            position: absolute;
+            top: 8px;
+            left: 9px;
+            width: 8px;
+            height: 8px;
+            background: var(--red-m);
+            border-radius: 50%;
+            border: 2px solid #fff;
+        }
+        
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        
+        .kpi-card {
+            background: #fff;
+            border-radius: var(--r2);
+            border: 1px solid var(--gray-100);
+            padding: 20px;
+            box-shadow: var(--shadow-s);
+        }
+        
+        .kpi-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .kpi-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .kib-blue {
+            background: var(--blue-xl);
+        }
+        
+        .kib-red {
+            background: #FFEBEE;
+        }
+        
+        .kib-green {
+            background: #E8F5E9;
+        }
+        
+        .kib-amber {
+            background: #FFF8E1;
+        }
+        
+        .kpi-trend {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 50px;
+        }
+        
+        .trend-up {
+            background: #E8F5E9;
+            color: var(--green);
+        }
+        
+        .trend-dn {
+            background: #FFEBEE;
+            color: var(--red-m);
+        }
+        
+        .kpi-val {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--gray-900);
+        }
+        
+        .kpi-lbl {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-top: 3px;
+        }
+        
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        
+        .list-item:last-child {
+            border-bottom: none;
+        }
+        
+        .li-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+        
+        .li-blue {
+            background: var(--blue-xl);
+        }
+        
+        .li-red {
+            background: #FFEBEE;
+        }
+        
+        .li-title {
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .li-sub {
+            font-size: 11px;
+            color: var(--gray-500);
+            margin-top: 2px;
+        }
+        
+        .blood-type-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: #FFEBEE;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 900;
+            color: var(--red-m);
+            flex-shrink: 0;
+        }
+        
+        .urgent-badge {
+            padding: 2px 9px;
+            border-radius: 50px;
+            font-size: 10px;
+            font-weight: 700;
+            background: #FFEBEE;
+            color: var(--red-m);
+        }
+        /* ═══════════════════════════════
+   MEDICINES
+═══════════════════════════════ */
+        
+        #p-meds {
+            background: var(--gray-50);
+            padding-top: 64px;
+        }
+        
+        .page-wrap {
+            padding: 30px 32px;
+        }
+        
+        .page-header {
+            margin-bottom: 24px;
+        }
+        
+        .page-header h2 {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        
+        .upload-form-card {
+            padding: 28px;
+        }
+        
+        .upload-drop {
+            border: 2px dashed var(--gray-200);
+            border-radius: var(--r);
+            padding: 28px;
+            text-align: center;
+            cursor: pointer;
+            transition: all .25s;
+            background: var(--gray-50);
+        }
+        
+        .upload-drop:hover {
+            border-color: var(--blue-l);
+            background: var(--blue-xl);
+        }
+        
+        .drop-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        
+        .drop-text {
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+        
+        .drop-hint {
+            font-size: 11px;
+            color: var(--gray-300);
+            margin-top: 4px;
+        }
+        
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 16px;
+            background: #fff;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--r);
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: all .22s;
+            color: var(--gray-900);
+        }
+        
+        .search-input:focus {
+            border-color: var(--blue-m);
+        }
+        
+        .search-filters {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-chip {
+            padding: 7px 16px;
+            border-radius: 50px;
+            border: 1.5px solid var(--gray-200);
+            background: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: all .22s;
+        }
+        
+        .filter-chip.on,
+        .filter-chip:hover {
+            border-color: var(--blue-m);
+            background: var(--blue-xl);
+            color: var(--blue);
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        
+        .med-result-card {
+            background: #fff;
+            border-radius: var(--r2);
+            border: 1px solid var(--gray-100);
+            box-shadow: var(--shadow-s);
+            overflow: hidden;
+            transition: all .28s;
+            cursor: pointer;
+        }
+        
+        .med-result-card:hover {
+            border-color: rgba(21, 101, 192, .2);
+            box-shadow: var(--shadow-m);
+            transform: translateY(-3px);
+        }
+        
+        .mrc-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .mrc-name {
+            font-size: 15px;
+            font-weight: 700;
+        }
+        
+        .mrc-body {
+            padding: 14px 16px;
+        }
+        
+        .mrc-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-bottom: 6px;
+        }
+        
+        .mrc-row:last-of-type {
+            margin-bottom: 0;
+        }
+        
+        .mrc-footer {
+            padding: 12px 16px;
+            background: var(--gray-50);
+            border-top: 1px solid var(--gray-100);
+            display: flex;
+            gap: 8px;
+        }
+        
+        .donor-info-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-top: 1px solid var(--gray-100);
+        }
+        
+        .donor-av-sm {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), var(--blue-l));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        
+        .donor-stars {
+            color: var(--amber);
+            font-size: 12px;
+        }
+        /* ═══════════════════════════════
+   BLOOD
+═══════════════════════════════ */
+        
+        #p-blood {
+            background: var(--gray-50);
+            padding-top: 64px;
+        }
+        
+        .blood-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+            align-items: start;
+        }
+        
+        .blood-types-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 14px 0 20px;
+        }
+        
+        .bt-opt {
+            padding: 12px;
+            border-radius: var(--r);
+            border: 1.5px solid var(--gray-200);
+            background: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--gray-500);
+            cursor: pointer;
+            text-align: center;
+            transition: all .22s;
+        }
+        
+        .bt-opt:hover,
+        .bt-opt.on {
+            border-color: var(--red-m);
+            background: #FFEBEE;
+            color: var(--red-m);
+        }
+        
+        .donor-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            border-bottom: 1px solid var(--gray-100);
+            transition: all .22s;
+            cursor: pointer;
+        }
+        
+        .donor-card:hover {
+            background: var(--gray-50);
+        }
+        
+        .donor-card:last-child {
+            border-bottom: none;
+        }
+        
+        .donor-blood-badge {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            background: #FFEBEE;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--red-m);
+            flex-shrink: 0;
+        }
+        
+        .donor-name {
+            font-size: 14px;
+            font-weight: 700;
+        }
+        
+        .donor-meta {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-top: 3px;
+        }
+        
+        .donor-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        
+        .ds-ok {
+            color: var(--green);
+        }
+        
+        .ds-ok::before {
+            content: '●';
+            font-size: 8px;
+        }
+        
+        .match-badge {
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 10px;
+            font-weight: 700;
+            background: #E8F5E9;
+            color: var(--green);
+        }
+        /* side boxes */
+        
+        .side-card {
+            background: #fff;
+            border-radius: var(--r2);
+            border: 1px solid var(--gray-100);
+            box-shadow: var(--shadow-s);
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        
+        .side-card-head {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--gray-100);
+            font-size: 13px;
+            font-weight: 700;
+        }
+        
+        .side-card-body {
+            padding: 14px 18px;
+        }
+        
+        .safety-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--gray-100);
+            font-size: 12px;
+        }
+        
+        .safety-item:last-child {
+            border-bottom: none;
+        }
+        
+        .si-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        
+        .si-green {
+            background: #E8F5E9;
+        }
+        
+        .si-red {
+            background: #FFEBEE;
+        }
+        
+        .rev-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--gray-100);
+            font-size: 13px;
+        }
+        
+        .rev-item:last-child {
+            border-bottom: none;
+        }
+        
+        .rev-val {
+            font-weight: 700;
+            color: var(--blue);
+        }
+        /* ═══════════════════════════════
+   PAYMENT
+═══════════════════════════════ */
+        
+        #p-pay {
+            background: var(--gray-50);
+            padding-top: 64px;
+        }
+        
+        .pay-shell {
+            min-height: calc(100vh - 64px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        
+        .pay-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 28px;
+            max-width: 900px;
+            width: 100%;
+            align-items: start;
+        }
+        
+        .order-card {
+            box-shadow: var(--shadow-s);
+        }
+        
+        .order-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        
+        .delivery-toggle {
+            display: flex;
+            gap: 0;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--r);
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+        
+        .dt {
+            flex: 1;
+            padding: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all .22s;
+        }
+        
+        .dt.on {
+            background: var(--blue);
+            color: #fff;
+        }
+        
+        .dt:not(.on) {
+            background: #fff;
+            color: var(--gray-500);
+        }
+        
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray-100);
+            font-size: 14px;
+        }
+        
+        .order-row:last-of-type {
+            border-bottom: none;
+        }
+        
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0 0;
+            margin-top: 8px;
+            border-top: 2px solid var(--gray-200);
+            font-size: 16px;
+            font-weight: 900;
+        }
+        
+        .order-total span:last-child {
+            color: var(--blue);
+        }
+        
+        .rating-section {
+            margin-top: 18px;
+            padding: 16px;
+            background: var(--gray-50);
+            border-radius: var(--r);
+            border: 1px solid var(--gray-100);
+        }
+        
+        .rating-section p {
+            font-size: 13px;
+            color: var(--gray-500);
+            margin-bottom: 10px;
+        }
+        
+        .stars {
+            display: flex;
+            gap: 6px;
+        }
+        
+        .star {
+            font-size: 26px;
+            cursor: pointer;
+            color: var(--gray-200);
+            transition: color .15s;
+        }
+        
+        .star.on {
+            color: var(--amber);
+        }
+        
+        .pay-card-box {
+            box-shadow: var(--shadow-l);
+        }
+        
+        .card-visual {
+            background: linear-gradient(135deg, #0D47A1, var(--blue));
+            border-radius: var(--r2);
+            padding: 20px;
+            margin-bottom: 20px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cv-bg {
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .06);
+        }
+        
+        .cv-chip {
+            width: 32px;
+            height: 24px;
+            background: rgba(255, 210, 80, .45);
+            border-radius: 4px;
+            margin-bottom: 14px;
+        }
+        
+        .cv-number {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+            opacity: .9;
+        }
+        
+        .cv-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            opacity: .7;
+        }
+        
+        .pay-methods {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .pm {
+            flex: 1;
+            padding: 10px 6px;
+            border-radius: var(--r);
+            border: 1.5px solid var(--gray-200);
+            background: #fff;
+            cursor: pointer;
+            transition: all .22s;
+            text-align: center;
+            font-size: 10px;
+            color: var(--gray-500);
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .pm.on,
+        .pm:hover {
+            border-color: var(--blue-m);
+            background: var(--blue-xl);
+            color: var(--blue);
+        }
+        
+        .pm-logo {
+            font-size: 18px;
+            display: block;
+            margin-bottom: 3px;
+        }
+        /* ═══════════════════════════════
+   MAP
+═══════════════════════════════ */
+        
+        #p-map {
+            padding-top: 64px;
+        }
+        
+        .map-shell {
+            display: flex;
+            height: calc(100vh - 64px);
+        }
+        
+        .map-sidebar {
+            width: 340px;
+            flex-shrink: 0;
+            background: #fff;
+            border-left: 1px solid var(--gray-200);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .map-sb-head {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        
+        .map-sb-head h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .map-search-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .msearch {
+            flex: 1;
+            padding: 9px 12px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--r);
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: all .22s;
+        }
+        
+        .msearch:focus {
+            border-color: var(--blue-m);
+        }
+        
+        .msbtn {
+            padding: 9px 12px;
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            border-radius: var(--r);
+            cursor: pointer;
+            font-size: 13px;
+        }
+        
+        .map-filter-row {
+            display: flex;
+            gap: 6px;
+        }
+        
+        .mf {
+            flex: 1;
+            padding: 7px;
+            border-radius: 8px;
+            border: 1.5px solid var(--gray-200);
+            background: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: all .22s;
+        }
+        
+        .mf.on,
+        .mf:hover {
+            border-color: var(--blue-m);
+            background: var(--blue-xl);
+            color: var(--blue);
+        }
+        
+        .map-list {
+            padding: 12px;
+            flex: 1;
+        }
+        
+        .map-list-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: var(--r);
+            cursor: pointer;
+            transition: all .2s;
+            margin-bottom: 4px;
+            border: 1px solid transparent;
+        }
+        
+        .map-list-item:hover,
+        .map-list-item.on {
+            background: var(--blue-xl);
+            border-color: rgba(21, 101, 192, .15);
+        }
+        
+        .mli-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        .mli-blue {
+            background: var(--blue-xl);
+        }
+        
+        .mli-red {
+            background: #FFEBEE;
+        }
+        
+        .mli-name {
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .mli-dist {
+            font-size: 11px;
+            color: var(--gray-500);
+        }
+        
+        .map-area {
+            flex: 1;
+            position: relative;
+            background: #EEF2F7;
+        }
+        
+        .map-canvas {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+        /* Simulated map background */
+        
+        .map-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #E8F0F7 0%, #DDE8F0 100%);
+        }
+        
+        .map-road-h {
+            position: absolute;
+            background: rgba(255, 255, 255, .9);
+            border-radius: 1px;
+        }
+        
+        .map-road-v {
+            position: absolute;
+            background: rgba(255, 255, 255, .9);
+            border-radius: 1px;
+        }
+        
+        .map-block {
+            position: absolute;
+            background: rgba(200, 215, 230, .4);
+            border-radius: 4px;
+        }
+        
+        .map-pin {
+            position: absolute;
+            transform: translate(-50%, -100%);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform .2s;
+        }
+        
+        .map-pin:hover {
+            transform: translate(-50%, -100%) scale(1.15);
+        }
+        
+        .pin-marker {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, .2);
+        }
+        
+        .pm-blue {
+            background: var(--blue);
+        }
+        
+        .pm-red {
+            background: var(--red-m);
+        }
+        
+        .pm-amber {
+            background: var(--amber);
+        }
+        
+        .pm-green {
+            background: var(--green);
+        }
+        
+        .pin-label {
+            background: #fff;
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+            margin-top: 4px;
+            color: var(--gray-900);
+        }
+        
+        .you-marker {
+            position: absolute;
+            transform: translate(-50%, -50%);
+        }
+        
+        .you-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--blue);
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 5px rgba(21, 101, 192, .2), 0 2px 8px rgba(0, 0, 0, .2);
+        }
+        
+        .map-ctrls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .mctrl {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--r);
+            background: #fff;
+            border: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--gray-700);
+            box-shadow: var(--shadow-s);
+            transition: all .2s;
+        }
+        
+        .mctrl:hover {
+            border-color: var(--blue-l);
+            color: var(--blue);
+        }
+        /* ═══════════════════════════════
+   PROFILE / ABOUT
+═══════════════════════════════ */
+        
+        #p-profile {
+            background: var(--gray-50);
+            padding-top: 64px;
+        }
+        
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 20px;
+            padding: 30px 32px;
+        }
+        
+        .profile-card-left {
+            background: #fff;
+            border-radius: var(--r2);
+            border: 1px solid var(--gray-100);
+            padding: 24px;
+            text-align: center;
+            position: sticky;
+            top: 80px;
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), var(--blue-l));
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #fff;
+            font-weight: 700;
+        }
+        
+        .profile-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .profile-role {
+            font-size: 13px;
+            color: var(--gray-500);
+            margin-bottom: 16px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            gap: 0;
+            border: 1px solid var(--gray-100);
+            border-radius: var(--r);
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        
+        .ps-item {
+            flex: 1;
+            padding: 12px 8px;
+            text-align: center;
+            border-left: 1px solid var(--gray-100);
+        }
+        
+        .ps-item:last-child {
+            border-left: none;
+        }
+        
+        .ps-num {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--blue);
+        }
+        
+        .ps-lbl {
+            font-size: 10px;
+            color: var(--gray-500);
+        }
+        
+        .profile-nav {
+            text-align: right;
+        }
+        
+        .pnav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--r);
+            cursor: pointer;
+            transition: all .2s;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-600);
+            margin-bottom: 4px;
+        }
+        
+        .pnav-item:hover,
+        .pnav-item.on {
+            background: var(--blue-xl);
+            color: var(--blue);
+        }
+        
+        .pnav-icon {
+            font-size: 16px;
+        }
+        
+        .profile-right {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .hist-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        
+        .hist-item:last-child {
+            border-bottom: none;
+        }
+        
+        .hist-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        
+        .hist-info {
+            flex: 1;
+        }
+        
+        .hist-title {
+            font-size: 13px;
+            font-weight: 700;
+        }
+        
+        .hist-sub {
+            font-size: 11px;
+            color: var(--gray-500);
+            margin-top: 3px;
+        }
+        
+        .hist-status {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 50px;
+        }
+        
+        .hs-done {
+            background: #E8F5E9;
+            color: var(--green);
+        }
+        
+        .hs-pending {
+            background: #FFF8E1;
+            color: var(--amber);
+        }
+        /* ═══════════════════════════════
+   MODAL
+═══════════════════════════════ */
+        
+        .modal-ov {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(17, 24, 39, .5);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-ov.on {
+            display: flex;
+        }
+        
+        .modal-box {
+            background: #fff;
+            border-radius: var(--r3);
+            max-width: 440px;
+            width: 100%;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, .2);
+            overflow: hidden;
+        }
+        
+        .modal-head {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-head h3 {
+            font-size: 17px;
+            font-weight: 700;
+        }
+        
+        .modal-close {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: var(--gray-100);
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .modal-body {
+            padding: 24px;
+        }
+        
+        .modal-stars {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+        
+        .mstar {
+            font-size: 36px;
+            cursor: pointer;
+            color: var(--gray-200);
+            transition: color .15s;
+        }
+        
+        .mstar.on {
+            color: var(--amber);
+        }
+        /* ═══════════════════════════════
+   TOAST
+═══════════════════════════════ */
+        
+        #toasts {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+            pointer-events: none;
+        }
+        
+        .t-toast {
+            background: #fff;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--r2);
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 260px;
+            max-width: 360px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, .12);
+            animation: toastin .35s cubic-bezier(.34, 1.56, .64, 1) both;
+            pointer-events: auto;
+        }
+        
+        .toast-left {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        
+        .toast-body strong {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+        
+        .toast-body span {
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+        
+        @keyframes toastin {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(.96);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+        /* ═══════════════════════════════
+   RESPONSIVE
+═══════════════════════════════ */
+        
+        @media(max-width:900px) {
+            .hero-inner,
+            .auth-grid,
+            .pay-layout,
+            .blood-layout,
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+            .auth-left,
+            .hero-visual {
+                display: none;
+            }
+            .kpi-row,
+            .dash-grid,
+            .results-grid,
+            .feat-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .map-shell {
+                flex-direction: column;
+            }
+            .map-sidebar {
+                width: 100%;
+                height: 280px;
+            }
+            #nav {
+                padding: 0 16px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .wrap {
+                padding: 0 16px;
+            }
+        }
+        
+        @media(max-width:600px) {
+            .kpi-row,
+            .results-grid,
+            .feat-grid,
+            .how-steps {
+                grid-template-columns: 1fr;
+            }
+            .how-steps::before {
+                display: none;
+            }
+            .dash-wrap,
+            .page-wrap,
+            .profile-layout {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav id="nav">
+        <div class="brand" onclick="go('home')">
+            <div class="brand-mark">🏥</div>
+            <div class="brand-name">Med<span>Share</span></div>
+        </div>
+        <div class="nav-links">
+            <button class="nl on" onclick="go('home')">الرئيسية</button>
+            <button class="nl" onclick="go('dash')">لوحة التحكم</button>
+            <button class="nl" onclick="go('meds')">الأدوية</button>
+            <button class="nl" onclick="go('blood')">التبرع بالدم</button>
+            <button class="nl" onclick="go('map')">الخريطة</button>
+            <button class="nl" onclick="go('profile')">حسابي</button>
+        </div>
+        <div class="nav-r">
+            <button class="lang-btn" onclick="toggleLang()" id="lang-btn">EN</button>
+            <div id="nav-guest">
+                <button class="nav-login" onclick="go('login')">تسجيل الدخول</button>
+            </div>
+            <div id="nav-user" style="display:none">
+                <div class="user-chip" onclick="go('profile')">
+                    <div class="user-av" id="user-av">س</div>
+                    <span id="user-name-chip">سارة أحمد</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════ LANDING ═══════ -->
+    <section class="page on" id="p-home">
+        <!-- HERO -->
+        <div class="hero-section">
+            <div class="wrap">
+                <div class="hero-inner">
+                    <div class="hero-left anim">
+                        <div class="hero-eyebrow">
+                            <div class="bdot" style="background:var(--blue);width:7px;height:7px;border-radius:50%;"></div>
+                            <span id="t-eyebrow">منصة الصحة المجتمعية الأولى في مصر</span>
+                        </div>
+                        <h1 class="hero-title display">
+                            <span id="t-h1a">شارك دوائك،</span><br>
+                            <span class="accent" id="t-h1b">أنقِذ حياة.</span><br>
+                            <span class="danger" id="t-h1c">تبرّع بالدم.</span>
+                        </h1>
+                        <p class="hero-p sub" id="t-hero-p">
+                            منصة رقمية تربط الأشخاص الذين لديهم أدوية زائدة بمن يحتاجها، وتنظّم التبرع بالدم بطريقة آمنة وفعّالة — كل ذلك مجاناً وبنقرة واحدة.
+                        </p>
+                        <div class="hero-btns">
+                            <button class="btn btn-primary btn-lg" onclick="go('meds')">💊 <span id="t-btn1">تبرّع بدوائك</span></button>
+                            <button class="btn btn-danger btn-lg" onclick="go('blood')">🩸 <span id="t-btn2">تبرّع بالدم</span></button>
+                            <button class="btn btn-outline btn-lg" onclick="go('meds')">🔍 <span id="t-btn3">ابحث عن دواء</span></button>
+                        </div>
+                        <div class="hero-trust">
+                            <div class="trust-item">✅ <span id="t-trust1">مجاني تماماً</span></div>
+                            <div class="trust-item">🔒 <span id="t-trust2">آمن ومشفّر</span></div>
+                            <div class="trust-item">⭐ <span id="t-trust3">نظام تقييم</span></div>
+                        </div>
+                    </div>
+                    <div class="hero-visual anim anim-d2">
+                        <div class="hero-card-main">
+                            <div class="hc-top">
+                                <div class="hc-top-label" id="t-card-lbl">إحصائيات اليوم</div>
+                                <div class="hc-top-val" id="t-card-val">1,247 دواء متاح</div>
+                                <div class="hc-top-sub" id="t-card-sub">↑ 23 دواء جديد هذا الأسبوع</div>
+                            </div>
+                            <div class="hc-body">
+                                <div class="hc-stat-row">
+                                    <div class="hc-stat">
+                                        <div class="hc-stat-n" id="s1">0</div>
+                                        <div class="hc-stat-l" id="t-s1">متبرع</div>
+                                    </div>
+                                    <div class="hc-stat">
+                                        <div class="hc-stat-n" id="s2">0</div>
+                                        <div class="hc-stat-l" id="t-s2">حالة أُنقذت</div>
+                                    </div>
+                                    <div class="hc-stat">
+                                        <div class="hc-stat-n" id="s3">0</div>
+                                        <div class="hc-stat-l" id="t-s3">مستخدم</div>
+                                    </div>
+                                </div>
+                                <div class="hc-alerts">
+                                    <div class="hc-alert-row hc-alert-red">
+                                        <div class="hc-alert-dot dot-red"></div>
+                                        <span id="t-alert1">طلب دم عاجل — A+ · مستشفى القاهرة الكبرى</span>
+                                    </div>
+                                    <div class="hc-alert-row hc-alert-blue">
+                                        <div class="hc-alert-dot dot-blue"></div>
+                                        <span id="t-alert2">Panadol Extra متاح — المعادي · 1.2 كم</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="float-card fc-1">
+                            <div class="fc-icon" style="background:#E8F5E9">🩸</div>
+                            <div>
+                                <div class="fc-tit" id="t-fc1-t">متبرع قريب منك</div>
+                                <div class="fc-sub" id="t-fc1-s">O− · 2.1 كم · متاح الآن</div>
+                            </div>
+                        </div>
+                        <div class="float-card fc-2">
+                            <div class="fc-icon" style="background:var(--blue-xl)">💊</div>
+                            <div>
+                                <div class="fc-tit" id="t-fc2-t">Metformin 850mg</div>
+                                <div class="fc-sub" id="t-fc2-s">مصر الجديدة · 3 علب</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOW -->
+        <div class="how-section">
+            <div class="wrap">
+                <div class="section-eyebrow"><span class="badge badge-blue" id="t-how-badge">كيف تعمل المنصة؟</span></div>
+                <h2 class="section-title heading" id="t-how-title">ثلاث خطوات بسيطة</h2>
+                <p class="section-sub sub" id="t-how-sub">صُمّمت المنصة لتكون سهلة وسريعة وآمنة لكل المستخدمين</p>
+                <div class="how-steps">
+                    <div class="how-step anim">
+                        <div class="step-circle">📝
+                            <div class="step-num">1</div>
+                        </div>
+                        <div class="step-title" id="t-step1-t">سجّل حسابك</div>
+                        <div class="step-desc" id="t-step1-d">أنشئ حسابك كمريض أو صيدلي أو متبرع بالدم. نحتاج بياناتك الأساسية وفصيلة الدم فقط.</div>
+                    </div>
+                    <div class="how-step anim anim-d1">
+                        <div class="step-circle">🔍
+                            <div class="step-num">2</div>
+                        </div>
+                        <div class="step-title" id="t-step2-t">ابحث أو تبرّع</div>
+                        <div class="step-desc" id="t-step2-d">ارفع أدويتك الزائدة أو ابحث عما تحتاجه. سجّل كمتبرع بالدم وانتظر تنبيه الحاجة.</div>
+                    </div>
+                    <div class="how-step anim anim-d2">
+                        <div class="step-circle">🤝
+                            <div class="step-num">3</div>
+                        </div>
+                        <div class="step-title" id="t-step3-t">تواصل وتحقق</div>
+                        <div class="step-desc" id="t-step3-d">تواصل مع المتبرع، اختر طريقة الاستلام، ثم قيّم التجربة لضمان سلامة المجتمع.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-section">
+            <div class="wrap">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-num" id="ss1">1,247</div>
+                        <div class="stat-lbl" id="t-ss1">دواء متاح الآن</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="ss2">389</div>
+                        <div class="stat-lbl" id="t-ss2">متبرع بالدم مسجّل</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="ss3">94</div>
+                        <div class="stat-lbl" id="t-ss3">حالة أُنقذت هذا الشهر</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="ss4">12,400+</div>
+                        <div class="stat-lbl" id="t-ss4">مستخدم نشط</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FEATURES -->
+        <div class="features-section">
+            <div class="wrap">
+                <div class="section-eyebrow"><span class="badge badge-blue" id="t-feat-badge">المميزات الرئيسية</span></div>
+                <h2 class="section-title heading" id="t-feat-title">كل ما تحتاجه في مكان واحد</h2>
+                <div class="feat-grid" style="margin-top:36px">
+                    <div class="feat-card anim">
+                        <div class="feat-ic fi-blue">💊</div>
+                        <div>
+                            <div class="feat-title" id="t-f1-t">تتبع تواريخ الأدوية</div>
+                            <div class="feat-desc" id="t-f1-d">سجّل تاريخ الإنتاج، الانتهاء، وفتح العبوة لضمان سلامة الدواء لمن يأخذه.</div>
+                        </div>
+                    </div>
+                    <div class="feat-card anim anim-d1">
+                        <div class="feat-ic fi-red">🩸</div>
+                        <div>
+                            <div class="feat-title" id="t-f2-t">مطابقة فصائل الدم</div>
+                            <div class="feat-desc" id="t-f2-d">نجد تلقائياً أقرب متبرع متوافق ونحدد أقرب مستشفى بينكما على الخريطة.</div>
+                        </div>
+                    </div>
+                    <div class="feat-card anim anim-d2">
+                        <div class="feat-ic fi-amber">🚚</div>
+                        <div>
+                            <div class="feat-title" id="t-f3-t">خدمة توصيل مدمجة</div>
+                            <div class="feat-desc" id="t-f3-d">اختر الاستلام بنفسك مجاناً، أو ادفع رسوم توصيل بسيطة — MedShare تأخذ نسبة 10% فقط.</div>
+                        </div>
+                    </div>
+                    <div class="feat-card anim anim-d3">
+                        <div class="feat-ic fi-green">⭐</div>
+                        <div>
+                            <div class="feat-title" id="t-f4-t">نظام تقييم الأمان</div>
+                            <div class="feat-desc" id="t-f4-d">كل عملية يعقبها تقييم إلزامي. المستخدمون السيئون يُحظرون تلقائياً لحماية المجتمع.</div>
+                        </div>
+                    </div>
+                    <div class="feat-card anim">
+                        <div class="feat-ic fi-blue">📍</div>
+                        <div>
+                            <div class="feat-title" id="t-f5-t">خريطة تفاعلية</div>
+                            <div class="feat-desc" id="t-f5-d">شاهد الأدوية المتاحة والمتبرعين والمستشفيات الأقرب إليك على خريطة مباشرة ومحدّثة.</div>
+                        </div>
+                    </div>
+                    <div class="feat-card anim anim-d1">
+                        <div class="feat-ic fi-red">🔔</div>
+                        <div>
+                            <div class="feat-title" id="t-f6-t">إشعارات فورية</div>
+                            <div class="feat-desc" id="t-f6-d">تنبيهات عاجلة فور وجود طلب دم أو دواء نادر في منطقتك — لا تفوّت لحظة مهمة.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <div class="wrap">
+                <h2 class="heading" id="t-cta-t">ابدأ الآن وساعد مجتمعك</h2>
+                <p class="sub" id="t-cta-p">سجّل في أقل من دقيقة وكن جزءاً من الفرق الحقيقي</p>
+                <div class="cta-btns">
+                    <button class="btn btn-primary btn-lg" onclick="go('login')">🚀 <span id="t-cta-btn1">سجّل مجاناً</span></button>
+                    <button class="btn btn-outline btn-lg" onclick="go('login')"><span id="t-cta-btn2">تسجيل الدخول</span></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ LOGIN ═══════ -->
+    <section class="page" id="p-login">
+        <div class="auth-shell">
+            <div class="auth-grid">
+                <div class="auth-left anim">
+                    <div style="margin-bottom:12px"><span class="badge badge-blue"><div class="bdot" style="background:var(--blue);width:6px;height:6px;border-radius:50%;"></div> مجاني للأبد</span></div>
+                    <h2 class="heading" style="margin-bottom:14px">انضم لمجتمع<br>الصحة المشتركة</h2>
+                    <p class="sub" style="margin-bottom:28px">أكثر من 12,000 شخص يثقون في MedShare لتبادل الأدوية والتبرع بالدم بشكل آمن ومنظّم.</p>
+                    <div class="auth-points">
+                        <div class="auth-pt">
+                            <div class="auth-pt-icon" style="background:var(--blue-xl)">🔒</div>
+                            <div>
+                                <div class="auth-pt-title">بياناتك محمية</div>
+                                <div class="auth-pt-desc">كل بياناتك مشفّرة ولا تُشارك مع أي طرف ثالث</div>
+                            </div>
+                        </div>
+                        <div class="auth-pt">
+                            <div class="auth-pt-icon" style="background:#E8F5E9">⭐</div>
+                            <div>
+                                <div class="auth-pt-title">نظام تقييم موثوق</div>
+                                <div class="auth-pt-desc">كل مستخدم لديه تقييم شفاف يضمن الأمان لجميع الأطراف</div>
+                            </div>
+                        </div>
+                        <div class="auth-pt">
+                            <div class="auth-pt-icon" style="background:#FFF8E1">📍</div>
+                            <div>
+                                <div class="auth-pt-title">تحديد موقع دقيق</div>
+                                <div class="auth-pt-desc">نجد أقرب دواء أو متبرع إليك تلقائياً على الخريطة</div>
+                            </div>
+                        </div>
+                        <div class="auth-pt">
+                            <div class="auth-pt-icon" style="background:#FFEBEE">🆓</div>
+                            <div>
+                                <div class="auth-pt-title">التبرع مجاني تماماً</div>
+                                <div class="auth-pt-desc">التبرع بالدواء والدم مجاني — الدفع فقط على خدمة التوصيل</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card auth-card anim anim-d1">
+                    <div class="auth-tabs">
+                        <button class="auth-tab on" onclick="swAuthTab(this,'af-login')">تسجيل الدخول</button>
+                        <button class="auth-tab" onclick="swAuthTab(this,'af-reg')">حساب جديد</button>
+                    </div>
+                    <div id="af-login" class="auth-body">
+                        <div class="type-sel">
+                            <button class="type-opt on" onclick="selType(this)"><span>💊</span><span>مريض</span></button>
+                            <button class="type-opt" onclick="selType(this)"><span>🩺</span><span>صيدلي</span></button>
+                            <button class="type-opt" onclick="selType(this)"><span>🩸</span><span>متبرع</span></button>
+                        </div>
+                        <div class="fgroup">
+                            <label class="flbl">البريد الإلكتروني أو رقم الهاتف</label>
+                            <div class="finput-wrap"><input class="finput" type="text" id="email-in" placeholder="example@email.com أو 010xxxxxxxx"><span class="ficon">📧</span></div>
+                        </div>
+                        <div class="fgroup">
+                            <label class="flbl">كلمة المرور</label>
+                            <div class="finput-wrap"><input class="finput" type="password" id="pass-in" placeholder="أدخل كلمة المرور"><span class="ficon">🔑</span></div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+                            <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gray-500);cursor:pointer"><input type="checkbox" style="accent-color:var(--blue)"> تذكّرني</label>
+                            <button class="btn btn-ghost" style="font-size:13px;padding:4px 0">نسيت كلمة المرور؟</button>
+                        </div>
+                        <button class="btn btn-primary btn-full" onclick="doLogin()">تسجيل الدخول</button>
+                        <div class="divider">أو</div>
+                        <button class="btn btn-outline btn-full" onclick="go('dash')">تجربة لوحة التحكم بدون تسجيل</button>
+                    </div>
+                    <div id="af-reg" class="auth-body" style="display:none">
+                        <div class="form-row">
+                            <div class="fgroup" style="margin:0"><label class="flbl">الاسم الأول</label><input class="finput" type="text" id="reg-fn" placeholder="سارة"></div>
+                            <div class="fgroup" style="margin:0"><label class="flbl">اسم العائلة</label><input class="finput" type="text" id="reg-ln" placeholder="أحمد"></div>
+                        </div>
+                        <div class="fgroup" style="margin-top:14px">
+                            <label class="flbl">رقم الهاتف</label>
+                            <div class="finput-wrap"><input class="finput" type="tel" id="reg-phone" placeholder="010xxxxxxxx"><span class="ficon">📱</span></div>
+                        </div>
+                        <div class="fgroup">
+                            <label class="flbl">البريد الإلكتروني</label>
+                            <div class="finput-wrap"><input class="finput" type="email" id="reg-email" placeholder="example@email.com"><span class="ficon">📧</span></div>
+                        </div>
+                        <div class="fgroup">
+                            <label class="flbl">فصيلة دمك (مهم للمتبرعين)</label>
+                            <select class="finput" id="reg-blood"><option value="">اختر فصيلة الدم</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+                        </div>
+                        <div class="fgroup">
+                            <label class="flbl">المنطقة / الحي</label>
+                            <select class="finput" id="reg-area"><option value="">اختر منطقتك</option><option>المعادي</option><option>مصر الجديدة / هليوبوليس</option><option>الزمالك</option><option>مدينة نصر</option><option>الدقي / الجيزة</option><option>شبرا / روض الفرج</option><option>6 أكتوبر</option><option>منطقة أخرى</option></select>
+                        </div>
+                        <div class="fgroup">
+                            <label class="flbl">كلمة المرور</label>
+                            <input class="finput" type="password" id="reg-pass" placeholder="8 أحرف على الأقل">
+                        </div>
+                        <div class="alert alert-info" style="font-size:12px;margin-bottom:16px">
+                            📋 بتسجيلك أنت توافق على شروط الاستخدام وسياسة الخصوصية
+                        </div>
+                        <button class="btn btn-primary btn-full" onclick="doRegister()">إنشاء الحساب</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ DASHBOARD ═══════ -->
+    <section class="page" id="p-dash">
+        <div class="dash-wrap">
+            <div class="dash-head anim">
+                <div class="dash-head-left">
+                    <h2>مرحباً، <span id="dash-uname">سارة</span> 👋</h2>
+                    <p>الأربعاء، 7 مايو 2025 — القاهرة، مصر</p>
+                </div>
+                <div class="dash-actions">
+                    <button class="notif-btn" onclick="showNotifs()"><div class="notif-dot"></div>🔔</button>
+                    <button class="btn btn-primary btn-sm" onclick="go('meds')">+ رفع دواء</button>
+                </div>
+            </div>
+
+            <div class="kpi-row anim anim-d1">
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <div class="kpi-icon-box kib-blue">💊</div><span class="kpi-trend trend-up">↑ 12%</span></div>
+                    <div class="kpi-val">1,247</div>
+                    <div class="kpi-lbl">دواء متاح الآن</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <div class="kpi-icon-box kib-red">🩸</div><span class="kpi-trend trend-up">↑ 8%</span></div>
+                    <div class="kpi-val">389</div>
+                    <div class="kpi-lbl">متبرع بالدم</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <div class="kpi-icon-box kib-green">✅</div><span class="kpi-trend trend-up">↑ 5</span></div>
+                    <div class="kpi-val">94</div>
+                    <div class="kpi-lbl">حالة أُنقذت هذا الشهر</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <div class="kpi-icon-box kib-amber">🚚</div><span class="kpi-trend trend-dn">2 معلق</span></div>
+                    <div class="kpi-val">23</div>
+                    <div class="kpi-lbl">طلب توصيل</div>
+                </div>
+            </div>
+
+            <div class="alert alert-danger anim">
+                🚨 <strong>طلب دم عاجل بالقرب منك:</strong> فصيلة B− · مستشفى عين شمس · 4.1 كم
+                <button class="btn btn-danger btn-sm" style="margin-right:auto;padding:5px 14px" onclick="go('blood')">استجب الآن</button>
+            </div>
+
+            <div class="dash-grid anim anim-d2">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>💊 أحدث الأدوية المتاحة</h4><button class="btn btn-ghost btn-sm" onclick="go('meds')">عرض الكل</button></div>
+                    <div class="card-body" style="padding:8px 16px">
+                        <div class="list-item">
+                            <div class="li-icon li-blue">💊</div>
+                            <div class="li-info" style="flex:1">
+                                <div class="li-title">Panadol Extra 500mg</div>
+                                <div class="li-sub">📍 المعادي · تنتهي مارس 2026 · 3 علب</div>
+                            </div><span class="badge badge-green">مجاني</span></div>
+                        <div class="list-item">
+                            <div class="li-icon li-blue">💉</div>
+                            <div class="li-info" style="flex:1">
+                                <div class="li-title">Metformin 850mg</div>
+                                <div class="li-sub">📍 مصر الجديدة · تنتهي يناير 2026 · 5 علب</div>
+                            </div><span class="badge badge-green">مجاني</span></div>
+                        <div class="list-item">
+                            <div class="li-icon li-blue">🩺</div>
+                            <div class="li-info" style="flex:1">
+                                <div class="li-title">Augmentin 625mg</div>
+                                <div class="li-sub">📍 الزمالك · تنتهي يونيو 2025 · 2 علب</div>
+                            </div><span class="badge badge-amber">توصيل</span></div>
+                        <div class="list-item">
+                            <div class="li-icon li-blue">💊</div>
+                            <div class="li-info" style="flex:1">
+                                <div class="li-title">Voltaren 75mg Gel</div>
+                                <div class="li-sub">📍 مدينة نصر · تنتهي أغسطس 2025 · 1 أنبوب</div>
+                            </div><span class="badge badge-green">مجاني</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h4>🩸 طلبات الدم العاجلة</h4><button class="btn btn-ghost btn-sm" onclick="go('blood')">عرض الكل</button></div>
+                    <div class="card-body" style="padding:8px 16px">
+                        <div class="list-item">
+                            <div class="blood-type-badge">A+</div>
+                            <div class="li-info" style="flex:1">
+                                <div class="li-title">عملية جراحية عاجلة</div>
+                                <div class="li-sub">📍 مستشفى القاهرة الكبرى · 2.3 كم</div>
+                            </div><span class="urgent-badge">عاجل الآن</span></div>
+                        <div class="list-item">
+                            <div class="blood-type-badge">B−</div>
+                            <div class="li-info" style="flex:1">
+                                <div class="li-title">حالة ولادة طارئة</div>
+                                <div class="li-sub">📍 مستشفى عين شمس · 4.1 كم</div>
+                            </div><span class="urgent-badge">عاجل الآن</span></div>
+                        <div class="list-item">
+                            <div class="blood-type-badge">O+</div>
+                            <div class="li-info" style="flex:1">
+                                <div class="li-title">مريض سرطان — علاج كيماوي</div>
+                                <div class="li-sub">📍 معهد الأورام القومي · 6.7 كم</div>
+                            </div>
+                        </div>
+                        <div class="list-item">
+                            <div class="blood-type-badge">AB+</div>
+                            <div class="li-info" style="flex:1">
+                                <div class="li-title">عملية قلب مفتوح</div>
+                                <div class="li-sub">📍 مستشفى الدمرداش · 3.5 كم</div>
+                            </div><span class="urgent-badge">عاجل الآن</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ MEDICINES ═══════ -->
+    <section class="page" id="p-meds">
+        <div class="page-wrap">
+            <div class="page-header anim">
+                <div style="margin-bottom:8px"><span class="badge badge-blue">قسم الأدوية</span></div>
+                <h2>تبرّع بدوائك · ابحث عما تحتاج</h2>
+                <p class="sub" style="margin-top:6px">جميع التبرعات مجانية — الدفع فقط على خدمة التوصيل الاختيارية</p>
+            </div>
+
+            <div class="tabs anim" style="margin-bottom:24px">
+                <button class="tab on" onclick="swTab(this,'mt-upload')">📤 رفع دواء للتبرع</button>
+                <button class="tab" onclick="swTab(this,'mt-search')">🔍 البحث عن دواء</button>
+            </div>
+
+            <!-- UPLOAD -->
+            <div id="mt-upload">
+                <div class="card upload-form-card anim">
+                    <div style="margin-bottom:22px">
+                        <h3 style="font-size:17px">معلومات الدواء</h3>
+                        <p class="sub" style="font-size:13px;margin-top:4px">يرجى إدخال بيانات دقيقة لضمان سلامة الشخص المستفيد</p>
+                    </div>
+                    <div class="form-row">
+                        <div class="fgroup"><label class="flbl">اسم الدواء *</label>
+                            <div class="finput-wrap"><input class="finput" type="text" placeholder="مثال: Panadol Extra 500mg"><span class="ficon">💊</span></div>
+                        </div>
+                        <div class="fgroup"><label class="flbl">الكمية المتاحة *</label>
+                            <div class="finput-wrap"><input class="finput" type="number" min="1" placeholder="عدد العلب أو الأنابيب"><span class="ficon">📦</span></div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="fgroup"><label class="flbl">الشركة المصنّعة</label>
+                            <div class="finput-wrap"><input class="finput" type="text" placeholder="مثال: GlaxoSmithKline / Bayer"><span class="ficon">🏭</span></div>
+                        </div>
+                        <div class="fgroup"><label class="flbl">حالة العبوة *</label><select class="finput"><option value="">اختر الحالة</option><option>مغلقة تماماً (لم تُفتح)</option><option>مفتوحة جزئياً — لم تُستخدم</option><option>مفتوحة — استُخدم جزء منها</option></select></div>
+                    </div>
+                    <div class="fgroup">
+                        <label class="flbl">التواريخ المهمة *</label>
+                        <div class="form-row three">
+                            <div><label class="flbl" style="font-size:11px">تاريخ الإنتاج</label><input class="finput" type="month"></div>
+                            <div><label class="flbl" style="font-size:11px">تاريخ الانتهاء *</label><input class="finput" type="month"></div>
+                            <div><label class="flbl" style="font-size:11px">تاريخ فتح العبوة</label><input class="finput" type="date"></div>
+                        </div>
+                    </div>
+                    <div class="fgroup">
+                        <label class="flbl">صورة العبوة (للتحقق)</label>
+                        <div class="upload-drop" onclick="toast('📸','رفع الصورة','تم اختيار الصورة بنجاح ✅')">
+                            <div class="drop-icon">📷</div>
+                            <div class="drop-text">اضغط لرفع صورة العبوة الأمامية والخلفية</div>
+                            <div class="drop-hint">JPG, PNG — الحد الأقصى 10MB</div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="fgroup"><label class="flbl">موقعك (للاستلام) *</label>
+                            <div class="finput-wrap"><input class="finput" type="text" placeholder="الحي أو المنطقة — القاهرة"><span class="ficon">📍</span></div>
+                        </div>
+                        <div class="fgroup"><label class="flbl">طريقة الاستلام</label><select class="finput"><option>استلام شخصي فقط</option><option>توصيل متاح (برسوم)</option><option>الاثنتان</option></select></div>
+                    </div>
+                    <div class="fgroup">
+                        <label class="flbl">ملاحظات إضافية (اختياري)</label>
+                        <textarea class="finput" rows="2" placeholder="أي معلومات إضافية مفيدة للمستفيد..." style="resize:vertical"></textarea>
+                    </div>
+                    <div style="display:flex;gap:12px;margin-top:8px">
+                        <button class="btn btn-primary" onclick="submitMed()">📤 رفع الدواء</button>
+                        <button class="btn btn-outline">مسح النموذج</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEARCH -->
+            <div id="mt-search" style="display:none">
+                <div class="anim">
+                    <div class="search-bar">
+                        <input class="search-input" type="text" placeholder="ابحث باسم الدواء، المادة الفعّالة، أو الشركة...">
+                        <button class="btn btn-primary" onclick="toast('🔍','جاري البحث...','تم العثور على 8 نتائج في منطقتك')">بحث</button>
+                    </div>
+                    <div class="search-filters">
+                        <button class="filter-chip on" onclick="toggleChip(this)">الكل</button>
+                        <button class="filter-chip" onclick="toggleChip(this)">مسكّنات الألم</button>
+                        <button class="filter-chip" onclick="toggleChip(this)">مضادات حيوية</button>
+                        <button class="filter-chip" onclick="toggleChip(this)">أدوية السكر</button>
+                        <button class="filter-chip" onclick="toggleChip(this)">ضغط الدم</button>
+                        <button class="filter-chip" onclick="toggleChip(this)">فيتامينات</button>
+                        <button class="filter-chip" onclick="toggleChip(this)">توصيل متاح</button>
+                    </div>
+                    <div class="results-grid">
+                        <div class="med-result-card" onclick="go('pay')">
+                            <div class="mrc-header">
+                                <div>
+                                    <div class="mrc-name">Panadol Extra 500mg</div>
+                                    <div style="font-size:11px;color:var(--gray-500);margin-top:2px">GlaxoSmithKline</div>
+                                </div><span class="badge badge-green">مجاني</span></div>
+                            <div class="mrc-body">
+                                <div class="mrc-row">📍 المعادي — 1.2 كم</div>
+                                <div class="mrc-row">📦 3 علب متاحة · عبوة مغلقة</div>
+                                <div class="mrc-row">⏳ تنتهي: مارس 2026</div>
+                            </div>
+                            <div class="donor-info-row">
+                                <div class="donor-av-sm">م</div>
+                                <div style="flex:1;font-size:12px;font-weight:600">محمد أ.</div>
+                                <div class="donor-stars">★★★★★</div><span style="font-size:11px;color:var(--gray-500)">4.9</span></div>
+                            <div class="mrc-footer">
+                                <button class="btn btn-outline btn-sm btn-full" onclick="event.stopPropagation();go('map')">📍 عرض على الخريطة</button>
+                                <button class="btn btn-primary btn-sm btn-full" onclick="event.stopPropagation();go('pay')">طلب الآن</button>
+                            </div>
+                        </div>
+                        <div class="med-result-card" onclick="go('pay')">
+                            <div class="mrc-header">
+                                <div>
+                                    <div class="mrc-name">Augmentin 625mg</div>
+                                    <div style="font-size:11px;color:var(--gray-500);margin-top:2px">GlaxoSmithKline</div>
+                                </div><span class="badge badge-amber">توصيل</span></div>
+                            <div class="mrc-body">
+                                <div class="mrc-row">📍 الزمالك — 3.4 كم</div>
+                                <div class="mrc-row">📦 2 علب متاحة · مفتوحة جزئياً</div>
+                                <div class="mrc-row">⏳ تنتهي: يونيو 2025</div>
+                            </div>
+                            <div class="donor-info-row">
+                                <div class="donor-av-sm">ف</div>
+                                <div style="flex:1;font-size:12px;font-weight:600">فاطمة م.</div>
+                                <div class="donor-stars">★★★★★</div><span style="font-size:11px;color:var(--gray-500)">4.7</span></div>
+                            <div class="mrc-footer">
+                                <button class="btn btn-outline btn-sm btn-full" onclick="event.stopPropagation();go('map')">📍 خريطة</button>
+                                <button class="btn btn-primary btn-sm btn-full" onclick="event.stopPropagation();go('pay')">طلب + توصيل</button>
+                            </div>
+                        </div>
+                        <div class="med-result-card" onclick="go('pay')">
+                            <div class="mrc-header">
+                                <div>
+                                    <div class="mrc-name">Metformin 850mg</div>
+                                    <div style="font-size:11px;color:var(--gray-500);margin-top:2px">Merck</div>
+                                </div><span class="badge badge-green">مجاني</span></div>
+                            <div class="mrc-body">
+                                <div class="mrc-row">📍 مصر الجديدة — 5.1 كم</div>
+                                <div class="mrc-row">📦 5 علب متاحة · عبوة مغلقة</div>
+                                <div class="mrc-row">⏳ تنتهي: يناير 2026</div>
+                            </div>
+                            <div class="donor-info-row">
+                                <div class="donor-av-sm">أ</div>
+                                <div style="flex:1;font-size:12px;font-weight:600">أحمد ك.</div>
+                                <div class="donor-stars">★★★★★</div><span style="font-size:11px;color:var(--gray-500)">5.0</span></div>
+                            <div class="mrc-footer">
+                                <button class="btn btn-outline btn-sm btn-full" onclick="event.stopPropagation();go('map')">📍 خريطة</button>
+                                <button class="btn btn-primary btn-sm btn-full" onclick="event.stopPropagation();go('pay')">طلب الآن</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ BLOOD ═══════ -->
+    <section class="page" id="p-blood">
+        <div class="page-wrap">
+            <div class="page-header anim">
+                <div style="margin-bottom:8px"><span class="badge badge-red"><div class="bdot" style="background:var(--red-m);width:6px;height:6px;border-radius:50%;"></div>التبرع بالدم</span></div>
+                <h2>اطلب الدم · سجّل كمتبرع</h2>
+                <p class="sub" style="margin-top:6px">مجاني تماماً — نجد أقرب متبرع متوافق ونحدد أقرب مستشفى بينكما تلقائياً</p>
+            </div>
+            <div class="blood-layout anim">
+                <div>
+                    <!-- Request form -->
+                    <div class="card" style="margin-bottom:16px">
+                        <div class="card-header">
+                            <h4>🚨 أحتاج دم — إرسال طلب</h4>
+                        </div>
+                        <div class="card-body">
+                            <label class="flbl">اختر فصيلة الدم المطلوبة *</label>
+                            <div class="blood-types-grid">
+                                <button class="bt-opt" onclick="selBT(this)">A+</button><button class="bt-opt" onclick="selBT(this)">A−</button>
+                                <button class="bt-opt" onclick="selBT(this)">B+</button><button class="bt-opt" onclick="selBT(this)">B−</button>
+                                <button class="bt-opt" onclick="selBT(this)">AB+</button><button class="bt-opt" onclick="selBT(this)">AB−</button>
+                                <button class="bt-opt" onclick="selBT(this)">O+</button><button class="bt-opt on" onclick="selBT(this)">O−</button>
+                            </div>
+                            <div class="form-row">
+                                <div class="fgroup" style="margin:0"><label class="flbl">المستشفى أو المكان *</label>
+                                    <div class="finput-wrap"><input class="finput" type="text" placeholder="اسم المستشفى أو العنوان"><span class="ficon">🏥</span></div>
+                                </div>
+                                <div class="fgroup" style="margin:0"><label class="flbl">درجة الإلحاح *</label><select class="finput"><option>عاجل جداً — خلال ساعات</option><option>عاجل — خلال يوم</option><option>مخطط — خلال أسبوع</option></select></div>
+                            </div>
+                            <div class="fgroup" style="margin-top:14px"><label class="flbl">ملاحظات للمتبرع (اختياري)</label><textarea class="finput" rows="2" placeholder="معلومات إضافية مفيدة..."></textarea></div>
+                            <button class="btn btn-danger btn-full" style="margin-top:4px" onclick="toast('🩸','تم إرسال الطلب!','سيتم إشعار جميع المتبرعين المتوافقين في منطقتك فوراً ✅')">🚨 إرسال طلب الدم الآن</button>
+                        </div>
+                    </div>
+
+                    <!-- Donors list -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>المتبرعون المتوافقون في منطقتك</h4><span class="badge badge-green">O− يتوافق مع الجميع</span></div>
+                        <div style="padding:0 0 8px">
+                            <div class="donor-card" onclick="toast('🩸','تواصل مع المتبرع','سيتم إشعار أحمد فوراً على تطبيقه ✅')">
+                                <div class="donor-blood-badge">O−</div>
+                                <div style="flex:1">
+                                    <div class="donor-name">أحمد محمود صالح</div>
+                                    <div class="donor-meta">📍 المعادي · 2.1 كم · آخر تبرع: منذ 3 أشهر</div>
+                                    <div class="donor-status ds-ok">متاح للتبرع الآن</div>
+                                </div>
+                                <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+                                    <span class="match-badge">متوافق 100%</span>
+                                    <div style="display:flex;gap:6px">
+                                        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation();toast('📱','إشعار مُرسل','تم إشعار أحمد بطلبك')">تواصل</button>
+                                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();go('map')">📍</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="donor-card">
+                                <div class="donor-blood-badge">O−</div>
+                                <div style="flex:1">
+                                    <div class="donor-name">سارة عبد الله محمد</div>
+                                    <div class="donor-meta">📍 مصر الجديدة · 4.8 كم · آخر تبرع: منذ 4 أشهر</div>
+                                    <div class="donor-status ds-ok">متاحة للتبرع الآن</div>
+                                </div>
+                                <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+                                    <span class="match-badge">متوافق 100%</span>
+                                    <div style="display:flex;gap:6px">
+                                        <button class="btn btn-danger btn-sm" onclick="toast('📱','إشعار مُرسل','تم إشعار سارة')">تواصل</button>
+                                        <button class="btn btn-outline btn-sm" onclick="go('map')">📍</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="donor-card">
+                                <div class="donor-blood-badge">O+</div>
+                                <div style="flex:1">
+                                    <div class="donor-name">خالد إبراهيم فوزي</div>
+                                    <div class="donor-meta">📍 الزمالك · 6.2 كم · آخر تبرع: منذ 2 أشهر</div>
+                                    <div class="donor-status ds-ok">متاح للتبرع الآن</div>
+                                </div>
+                                <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+                                    <span class="match-badge" style="background:#E3F2FD;color:var(--blue)">متوافق جزئياً</span>
+                                    <div style="display:flex;gap:6px">
+                                        <button class="btn btn-danger btn-sm" onclick="toast('📱','إشعار مُرسل','تم إشعار خالد')">تواصل</button>
+                                        <button class="btn btn-outline btn-sm" onclick="go('map')">📍</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div>
+                    <div class="side-card">
+                        <div class="side-card-head">🛡️ ضمان السلامة</div>
+                        <div class="side-card-body">
+                            <div class="safety-item">
+                                <div class="si-icon si-green">✅</div>
+                                <div>
+                                    <div style="font-weight:600;font-size:12px">التحقق من الهوية</div>
+                                    <div style="font-size:11px;color:var(--gray-500)">كل متبرع يُؤكَّد عبر رقم قومي</div>
+                                </div>
+                            </div>
+                            <div class="safety-item">
+                                <div class="si-icon si-green">⏱️</div>
+                                <div>
+                                    <div style="font-weight:600;font-size:12px">فترة الانتظار (90 يوم)</div>
+                                    <div style="font-size:11px;color:var(--gray-500)">لضمان سلامة الدم الطبية</div>
+                                </div>
+                            </div>
+                            <div class="safety-item">
+                                <div class="si-icon si-green">⭐</div>
+                                <div>
+                                    <div style="font-weight:600;font-size:12px">تقييم إلزامي</div>
+                                    <div style="font-size:11px;color:var(--gray-500)">بعد كل عملية تبرع</div>
+                                </div>
+                            </div>
+                            <div class="safety-item">
+                                <div class="si-icon si-red">🚫</div>
+                                <div>
+                                    <div style="font-weight:600;font-size:12px">حظر تلقائي</div>
+                                    <div style="font-size:11px;color:var(--gray-500)">عند تقييم أقل من 3 نجوم</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="side-card">
+                        <div class="side-card-head" style="color:var(--blue)">💡 نموذج الإيراد</div>
+                        <div class="side-card-body">
+                            <div style="font-size:11px;color:var(--gray-500);margin-bottom:10px">التبرع مجاني — نكسب من:</div>
+                            <div class="rev-item"><span style="font-size:12px">شهادة متبرع رقمية</span><span class="rev-val">15 جنيه</span></div>
+                            <div class="rev-item"><span style="font-size:12px">اشتراك مستشفيات</span><span class="rev-val">500 جنيه/شهر</span></div>
+                            <div class="rev-item"><span style="font-size:12px">رعاية شركات أدوية</span><span class="rev-val">متغير</span></div>
+                            <div class="rev-item"><span style="font-size:12px">تأمين المتبرع</span><span class="rev-val">25 جنيه/سنة</span></div>
+                        </div>
+                    </div>
+                    <div class="side-card">
+                        <div class="side-card-head">📋 سجّل كمتبرع بالدم</div>
+                        <div class="side-card-body">
+                            <p style="font-size:13px;color:var(--gray-500);margin-bottom:14px">سجّل بياناتك مرة واحدة، وستتلقى إشعاراً عند الحاجة لفصيلة دمك</p>
+                            <button class="btn btn-danger btn-full btn-sm" onclick="go('login')">تسجيل كمتبرع</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ PAYMENT ═══════ -->
+    <section class="page" id="p-pay">
+        <div class="pay-shell">
+            <div class="pay-layout">
+                <div class="anim">
+                    <div style="margin-bottom:8px"><span class="badge badge-blue">إتمام الطلب</span></div>
+                    <h2 class="heading" style="margin-bottom:20px">مراجعة الطلب والدفع</h2>
+                    <div class="card order-card">
+                        <div class="card-body">
+                            <div class="order-title">ملخص الطلب</div>
+                            <div style="margin-bottom:16px">
+                                <div class="delivery-toggle">
+                                    <button class="dt on" onclick="setDel(this,false)">🏃 استلام شخصي</button>
+                                    <button class="dt" onclick="setDel(this,true)">🚚 توصيل للبيت</button>
+                                </div>
+                                <div class="alert alert-info" style="font-size:12px">
+                                    📍 الاستلام الشخصي مجاني — التوصيل يحمي وقتك ويضيف رسوم بسيطة
+                                </div>
+                            </div>
+                            <div class="order-row"><span>Panadol Extra 500mg × 2 علب</span><span style="color:var(--green);font-weight:700">مجاني</span></div>
+                            <div class="order-row" id="del-row" style="display:none"><span>رسوم التوصيل</span><span>25.00 جنيه</span></div>
+                            <div class="order-row" id="com-row" style="display:none"><span>عمولة MedShare (10%)</span><span>2.50 جنيه</span></div>
+                            <div class="order-total"><span>الإجمالي</span><span id="total-price">0 جنيه</span></div>
+                        </div>
+                    </div>
+                    <div class="card" style="margin-top:14px">
+                        <div class="card-body">
+                            <div style="font-size:13px;font-weight:700;margin-bottom:8px">📍 عنوان التوصيل</div>
+                            <input class="finput" type="text" placeholder="العنوان بالتفصيل (شارع، رقم، طابق...)">
+                        </div>
+                    </div>
+                    <div class="rating-section">
+                        <p>🛡️ بعد الاستلام ستُطلب منك تقييم المتبرع لضمان سلامة المجتمع</p>
+                        <div class="stars" id="prev-stars">
+                            <span class="star on" onclick="starClick(1)">★</span><span class="star on" onclick="starClick(2)">★</span>
+                            <span class="star on" onclick="starClick(3)">★</span><span class="star on" onclick="starClick(4)">★</span>
+                            <span class="star on" onclick="starClick(5)">★</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card pay-card-box anim anim-d1">
+                    <div class="card-body">
+                        <div style="font-size:16px;font-weight:700;margin-bottom:18px">💳 طريقة الدفع</div>
+                        <div class="pay-methods">
+                            <button class="pm on" onclick="selPM(this)"><span class="pm-logo">💳</span>Visa</button>
+                            <button class="pm" onclick="selPM(this)"><span class="pm-logo">💳</span>Mastercard</button>
+                            <button class="pm" onclick="selPM(this)"><span class="pm-logo">📱</span>فودافون كاش</button>
+                            <button class="pm" onclick="selPM(this)"><span class="pm-logo">⚡</span>InstaPay</button>
+                        </div>
+                        <div class="card-visual">
+                            <div class="cv-bg"></div>
+                            <div class="cv-chip"></div>
+                            <div class="cv-number">•••• •••• •••• 4242</div>
+                            <div class="cv-row"><span>بطاقة الخصم / Credit Card</span><span>12 / 27</span></div>
+                        </div>
+                        <div class="fgroup"><label class="flbl">رقم البطاقة</label>
+                            <div class="finput-wrap"><input class="finput" type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)"><span class="ficon">💳</span></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="fgroup" style="margin:0"><label class="flbl">تاريخ الانتهاء</label><input class="finput" type="text" placeholder="MM / YY" maxlength="7"></div>
+                            <div class="fgroup" style="margin:0"><label class="flbl">الرقم السري CVV</label><input class="finput" type="password" placeholder="•••" maxlength="3"></div>
+                        </div>
+                        <div class="fgroup" style="margin-top:14px"><label class="flbl">اسم حامل البطاقة</label><input class="finput" type="text" placeholder="كما هو مكتوب على البطاقة"></div>
+                        <button class="btn btn-primary btn-full" style="margin-top:16px" onclick="doPay()">🔐 تأكيد الدفع والطلب</button>
+                        <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:11px;color:var(--gray-500)">
+                            🔒 مدفوعات محمية بتشفير SSL 256-bit
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ MAP ═══════ -->
+    <section class="page" id="p-map" style="padding-top:64px">
+        <div class="map-shell">
+            <div class="map-sidebar">
+                <div class="map-sb-head">
+                    <h3>🗺️ الخريطة التفاعلية</h3>
+                    <div class="map-search-row">
+                        <input class="msearch" type="text" placeholder="ابحث عن دواء أو متبرع...">
+                        <button class="msbtn" onclick="toast('📍','موقعك','تم تحديد موقعك على الخريطة')">📍</button>
+                    </div>
+                    <div class="map-filter-row">
+                        <button class="mf on" onclick="mfilt(this)">💊 أدوية</button>
+                        <button class="mf" onclick="mfilt(this)">🩸 دم</button>
+                        <button class="mf" onclick="mfilt(this)">🏥 مستشفيات</button>
+                    </div>
+                </div>
+                <div class="map-list">
+                    <div class="map-list-item on">
+                        <div class="mli-icon mli-blue">💊</div>
+                        <div>
+                            <div class="mli-name">Panadol Extra — المعادي</div>
+                            <div class="mli-dist">1.2 كم · 3 علب · مجاني</div>
+                        </div>
+                    </div>
+                    <div class="map-list-item" onclick="toast('💊','Augmentin','الزمالك — 3.4 كم')">
+                        <div class="mli-icon mli-blue">💊</div>
+                        <div>
+                            <div class="mli-name">Augmentin 625 — الزمالك</div>
+                            <div class="mli-dist">3.4 كم · 2 علب · توصيل</div>
+                        </div>
+                    </div>
+                    <div class="map-list-item" onclick="toast('🩸','متبرع O−','المعادي — 2.1 كم')">
+                        <div class="mli-icon mli-red">🩸</div>
+                        <div>
+                            <div class="mli-name">متبرع O− — المعادي</div>
+                            <div class="mli-dist">2.1 كم · متاح الآن</div>
+                        </div>
+                    </div>
+                    <div class="map-list-item" onclick="toast('🏥','مستشفى','القاهرة الكبرى — 3.2 كم')">
+                        <div class="mli-icon mli-red">🏥</div>
+                        <div>
+                            <div class="mli-name">مستشفى القاهرة الكبرى</div>
+                            <div class="mli-dist">3.2 كم · 24 ساعة</div>
+                        </div>
+                    </div>
+                    <div class="map-list-item" onclick="toast('🏥','مستشفى','عين شمس — 4.8 كم')">
+                        <div class="mli-icon mli-red">🏥</div>
+                        <div>
+                            <div class="mli-name">مستشفى عين شمس الجامعي</div>
+                            <div class="mli-dist">4.8 كم · 24 ساعة</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="map-area">
+                <div class="map-canvas">
+                    <div class="map-bg"></div>
+                    <!-- Roads -->
+                    <div class="map-road-h" style="top:35%;width:100%;height:8px"></div>
+                    <div class="map-road-h" style="top:60%;width:100%;height:5px"></div>
+                    <div class="map-road-v" style="left:30%;width:8px;height:100%"></div>
+                    <div class="map-road-v" style="left:65%;width:5px;height:100%"></div>
+                    <!-- Blocks -->
+                    <div class="map-block" style="top:15%;left:10%;width:120px;height:80px"></div>
+                    <div class="map-block" style="top:15%;left:38%;width:90px;height:60px"></div>
+                    <div class="map-block" style="top:45%;left:10%;width:100px;height:70px"></div>
+                    <div class="map-block" style="top:42%;left:42%;width:110px;height:90px"></div>
+                    <div class="map-block" style="top:12%;left:70%;width:130px;height:75px"></div>
+                    <div class="map-block" style="top:65%;left:70%;width:100px;height:60px"></div>
+                    <!-- Pins -->
+                    <div class="map-pin" style="left:37%;top:40%" onclick="toast('💊','Panadol Extra','المعادي — 1.2 كم منك · 3 علب مجانية')">
+                        <div class="pin-marker pm-blue">💊</div>
+                        <div class="pin-label">المعادي</div>
+                    </div>
+                    <div class="map-pin" style="left:60%;top:26%" onclick="toast('💊','Augmentin 625','الزمالك — 3.4 كم · توصيل متاح')">
+                        <div class="pin-marker pm-blue">💊</div>
+                        <div class="pin-label">الزمالك</div>
+                    </div>
+                    <div class="map-pin" style="left:30%;top:56%" onclick="toast('🩸','متبرع O−','المعادي — 2.1 كم · متاح الآن')">
+                        <div class="pin-marker pm-red">🩸</div>
+                        <div class="pin-label">متبرع</div>
+                    </div>
+                    <div class="map-pin" style="left:67%;top:50%" onclick="toast('🏥','مستشفى القاهرة الكبرى','3.2 كم منك')">
+                        <div class="pin-marker pm-amber">🏥</div>
+                        <div class="pin-label">مستشفى</div>
+                    </div>
+                    <div class="map-pin" style="left:20%;top:70%" onclick="toast('🏥','مستشفى عين شمس','4.8 كم منك')">
+                        <div class="pin-marker pm-amber">🏥</div>
+                        <div class="pin-label">عين شمس</div>
+                    </div>
+                    <!-- You -->
+                    <div class="you-marker" style="left:48%;top:44%">
+                        <div class="you-dot"></div>
+                    </div>
+                    <div class="map-ctrls">
+                        <button class="mctrl" onclick="toast('🔍','+','تكبير الخريطة')">+</button>
+                        <button class="mctrl" onclick="toast('🔍','−','تصغير الخريطة')">−</button>
+                        <button class="mctrl" onclick="toast('📍','موقعي','تم تحديد موقعك')">◎</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ PROFILE ═══════ -->
+    <section class="page" id="p-profile">
+        <div class="profile-layout">
+            <div>
+                <div class="profile-card-left">
+                    <div class="profile-avatar">س</div>
+                    <div class="profile-name" id="pname">سارة أحمد</div>
+                    <div class="profile-role">مريض · متبرع بالدم</div>
+                    <div class="profile-stats">
+                        <div class="ps-item">
+                            <div class="ps-num">7</div>
+                            <div class="ps-lbl">تبرعات</div>
+                        </div>
+                        <div class="ps-item">
+                            <div class="ps-num">3</div>
+                            <div class="ps-lbl">طلبات</div>
+                        </div>
+                        <div class="ps-item">
+                            <div class="ps-num">4.9</div>
+                            <div class="ps-lbl">تقييم</div>
+                        </div>
+                    </div>
+                    <div class="profile-nav">
+                        <div class="pnav-item on"><span class="pnav-icon">👤</span>بيانات الحساب</div>
+                        <div class="pnav-item" onclick="toast('📋','سجل النشاط','عرض كل التبرعات والطلبات')"><span class="pnav-icon">📋</span>سجل النشاط</div>
+                        <div class="pnav-item" onclick="toast('🔔','الإشعارات','إعدادات التنبيهات')"><span class="pnav-icon">🔔</span>الإشعارات</div>
+                        <div class="pnav-item" onclick="toast('🔒','الأمان','إعدادات كلمة المرور')"><span class="pnav-icon">🔒</span>الأمان</div>
+                        <div class="pnav-item" style="color:var(--red-m);margin-top:8px" onclick="doLogout()"><span class="pnav-icon">🚪</span>تسجيل الخروج</div>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-right">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>البيانات الشخصية</h4><button class="btn btn-outline btn-sm" onclick="toast('✏️','تعديل','تم تفعيل وضع التعديل')">تعديل</button></div>
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="fgroup"><label class="flbl">الاسم الأول</label><input class="finput" value="سارة" id="p-fn"></div>
+                            <div class="fgroup"><label class="flbl">اسم العائلة</label><input class="finput" value="أحمد" id="p-ln"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="fgroup"><label class="flbl">رقم الهاتف</label><input class="finput" value="01012345678"></div>
+                            <div class="fgroup"><label class="flbl">البريد الإلكتروني</label><input class="finput" value="sara@email.com"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="fgroup"><label class="flbl">فصيلة الدم</label><select class="finput"><option>A+</option></select></div>
+                            <div class="fgroup"><label class="flbl">المنطقة</label><select class="finput"><option>المعادي</option></select></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h4>📋 آخر النشاطات</h4>
+                    </div>
+                    <div style="padding:0 8px 8px">
+                        <div class="hist-item">
+                            <div class="hist-icon li-blue">💊</div>
+                            <div class="hist-info">
+                                <div class="hist-title">تبرعت بـ Panadol Extra × 3</div>
+                                <div class="hist-sub">المعادي · منذ 3 أيام</div>
+                            </div><span class="hist-status hs-done">مكتمل</span></div>
+                        <div class="hist-item">
+                            <div class="hist-icon li-red">🩸</div>
+                            <div class="hist-info">
+                                <div class="hist-title">تبرعت بالدم — O+ · مستشفى القاهرة</div>
+                                <div class="hist-sub">منذ أسبوعين</div>
+                            </div><span class="hist-status hs-done">مكتمل</span></div>
+                        <div class="hist-item">
+                            <div class="hist-icon li-blue">🛒</div>
+                            <div class="hist-info">
+                                <div class="hist-title">طلبت Metformin 850mg</div>
+                                <div class="hist-sub">مصر الجديدة · منذ يومين · توصيل</div>
+                            </div><span class="hist-status hs-pending">في الطريق</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ RATING MODAL ═══════ -->
+    <div class="modal-ov" id="rat-modal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3>⭐ تقييم المتبرع</h3>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="sub" style="margin-bottom:18px">تقييمك يساعد في ضمان سلامة مجتمعنا. لضمان التقييم الدقيق، يُرجى التقييم بعد استلام الدواء مباشرةً.</p>
+                <div class="modal-stars" id="mstars">
+                    <span class="mstar" onclick="mrate(1)">★</span><span class="mstar" onclick="mrate(2)">★</span>
+                    <span class="mstar" onclick="mrate(3)">★</span><span class="mstar" onclick="mrate(4)">★</span>
+                    <span class="mstar" onclick="mrate(5)">★</span>
+                </div>
+                <div class="fgroup"><label class="flbl">تعليق (اختياري)</label><textarea class="finput" rows="3" placeholder="كيف كانت تجربتك مع المتبرع؟"></textarea></div>
+                <div class="fgroup">
+                    <label class="flbl">هل الدواء سليم وصالح للاستخدام؟</label>
+                    <div style="display:flex;gap:10px;margin-top:4px">
+                        <button class="btn btn-outline" style="flex:1;font-size:13px" onclick="toast('✅','شكراً','تم تسجيل أن الدواء سليم')">✅ نعم، سليم</button>
+                        <button class="btn btn-outline" style="flex:1;font-size:13px;border-color:var(--red-m);color:var(--red-m)" onclick="reportBad()">⚠️ مشكلة</button>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-full" onclick="submitRating()">إرسال التقييم</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOASTS -->
+    <div id="toasts"></div>
+
+    <script>
+        // ══ STATE ══
+        let user = null;
+        let isEn = false;
+
+        // ══ NAVIGATION ══
+        function go(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+            document.getElementById('p-' + id).classList.add('on');
+            document.querySelectorAll('.nl').forEach(l => l.classList.remove('on'));
+            const map = {
+                home: 0,
+                dash: 1,
+                meds: 2,
+                blood: 3,
+                map: 4,
+                profile: 5
+            };
+            const links = document.querySelectorAll('.nl');
+            if (map[id] !== undefined && links[map[id]]) links[map[id]].classList.add('on');
+            window.scrollTo(0, 0);
+            // Redirect if not logged in
+            if (['dash', 'meds', 'blood', 'map', 'profile'].includes(id) && !user) {
+                if (id !== 'home' && id !== 'login') {
+                    toast('🔒', 'يرجى تسجيل الدخول', 'تحتاج حساباً للوصول لهذه الصفحة');
+                    go('login');
+                    return;
+                }
+            }
+        }
+
+        // ══ AUTH ══
+        function doLogin() {
+            const e = document.getElementById('email-in').value;
+            const p = document.getElementById('pass-in').value;
+            if (!e || !p) {
+                toast('⚠️', 'بيانات ناقصة', 'يرجى إدخال البريد الإلكتروني وكلمة المرور');
+                return;
+            }
+            // Simulate login
+            user = {
+                name: e.split('@')[0] || 'مستخدم',
+                initial: (e[0] || 'م').toUpperCase()
+            };
+            updateUserUI();
+            toast('✅', 'تم تسجيل الدخول بنجاح', 'مرحباً بك في MedShare!');
+            setTimeout(() => go('dash'), 700);
+        }
+
+        function doRegister() {
+            const fn = document.getElementById('reg-fn').value;
+            const ln = document.getElementById('reg-ln').value;
+            const phone = document.getElementById('reg-phone').value;
+            const email = document.getElementById('reg-email').value;
+            if (!fn || !phone) {
+                toast('⚠️', 'بيانات ناقصة', 'يرجى إدخال الاسم ورقم الهاتف على الأقل');
+                return;
+            }
+            user = {
+                name: fn + ' ' + ln,
+                initial: fn[0] || 'م'
+            };
+            updateUserUI();
+            toast('🎉', 'تم إنشاء حسابك بنجاح!', 'مرحباً بك يا ' + fn + ' في مجتمع MedShare');
+            setTimeout(() => go('dash'), 800);
+        }
+
+        function updateUserUI() {
+            document.getElementById('nav-guest').style.display = 'none';
+            document.getElementById('nav-user').style.display = 'block';
+            document.getElementById('user-av').textContent = user.initial;
+            document.getElementById('user-name-chip').textContent = user.name;
+            document.getElementById('dash-uname').textContent = user.name.split(' ')[0];
+            document.getElementById('pname').textContent = user.name;
+            const fn = user.name.split(' ');
+            if (document.getElementById('p-fn')) document.getElementById('p-fn').value = fn[0] || '';
+            if (document.getElementById('p-ln')) document.getElementById('p-ln').value = fn[1] || '';
+        }
+
+        function doLogout() {
+            user = null;
+            document.getElementById('nav-guest').style.display = 'block';
+            document.getElementById('nav-user').style.display = 'none';
+            toast('👋', 'تم تسجيل الخروج', 'إلى اللقاء!');
+            setTimeout(() => go('home'), 600);
+        }
+
+        // ══ TABS & SELECTORS ══
+        function swAuthTab(btn, id) {
+            document.querySelectorAll('.auth-tab').forEach(b => b.classList.remove('on'));
+            btn.classList.add('on');
+            document.getElementById('af-login').style.display = id === 'af-login' ? 'block' : 'none';
+            document.getElementById('af-reg').style.display = id === 'af-reg' ? 'block' : 'none';
+        }
+
+        function swTab(btn, id) {
+            document.querySelectorAll('#p-meds .tab').forEach(b => b.classList.remove('on'));
+            btn.classList.add('on');
+            document.getElementById('mt-upload').style.display = id === 'mt-upload' ? 'block' : 'none';
+            document.getElementById('mt-search').style.display = id === 'mt-search' ? 'block' : 'none';
+        }
+
+        function selType(b) {
+            document.querySelectorAll('.type-opt').forEach(x => x.classList.remove('on'));
+            b.classList.add('on');
+        }
+
+        function selBT(b) {
+            document.querySelectorAll('.bt-opt').forEach(x => x.classList.remove('on'));
+            b.classList.add('on');
+        }
+
+        function selPM(b) {
+            document.querySelectorAll('.pm').forEach(x => x.classList.remove('on'));
+            b.classList.add('on');
+        }
+
+        function toggleChip(b) {
+            b.classList.toggle('on');
+        }
+
+        function mfilt(b) {
+            document.querySelectorAll('.mf').forEach(x => x.classList.remove('on'));
+            b.classList.add('on');
+        }
+
+        // ══ PAYMENT ══
+        function setDel(btn, has) {
+            document.querySelectorAll('.dt').forEach(b => b.classList.remove('on'));
+            btn.classList.add('on');
+            document.getElementById('del-row').style.display = has ? 'flex' : 'none';
+            document.getElementById('com-row').style.display = has ? 'flex' : 'none';
+            document.getElementById('total-price').textContent = has ? '27.50 جنيه' : '0 جنيه';
+        }
+
+        function fmtCard(inp) {
+            let v = inp.value.replace(/\D/g, '').substring(0, 16);
+            inp.value = v.replace(/(.{4})/g, '$1 ').trim();
+        }
+
+        function doPay() {
+            toast('⏳', 'جاري معالجة الدفع...', 'يرجى الانتظار');
+            setTimeout(() => {
+                toast('✅', 'تم الدفع بنجاح!', 'سيتواصل معك المتبرع خلال دقائق');
+                setTimeout(() => document.getElementById('rat-modal').classList.add('on'), 1500);
+            }, 1800);
+        }
+
+        // ══ MEDICINE SUBMIT ══
+        function submitMed() {
+            toast('✅', 'تم رفع الدواء بنجاح!', 'شكراً جزيلاً — دواؤك متاح الآن ويمكن للمحتاجين طلبه');
+        }
+
+        // ══ STARS ══
+        function starClick(n) {
+            document.querySelectorAll('#prev-stars .star').forEach((s, i) => s.classList.toggle('on', i < n));
+        }
+
+        function mrate(n) {
+            document.querySelectorAll('#mstars .mstar').forEach((s, i) => s.classList.toggle('on', i < n));
+        }
+
+        // ══ MODAL ══
+        function closeModal() {
+            document.getElementById('rat-modal').classList.remove('on');
+        }
+
+        function reportBad() {
+            closeModal();
+            toast('⚠️', 'تم إبلاغ الإدارة', 'سيتم التحقيق في المشكلة خلال 24 ساعة');
+        }
+
+        function submitRating() {
+            closeModal();
+            toast('⭐', 'شكراً على تقييمك', 'يساعد تقييمك في حماية مجتمع MedShare');
+            setTimeout(() => go('dash'), 800);
+        }
+
+        // ══ NOTIFICATIONS ══
+        function showNotifs() {
+            toast('🔔', 'إشعاراتك (3)', 'طلب دم B− عاجل · Panadol متاح · تقييم جديد');
+        }
+
+        // ══ COUNTER ANIMATION ══
+        function animCount(el, target, suffix = '') {
+            let c = 0,
+                inc = target / 60;
+            const t = setInterval(() => {
+                c = Math.min(c + inc, target);
+                el.textContent = Math.floor(c).toLocaleString('ar-EG') + suffix;
+                if (c >= target) clearInterval(t);
+            }, 25);
+        }
+        setTimeout(() => {
+            animCount(document.getElementById('s1'), 389, '+');
+            animCount(document.getElementById('s2'), 94, '+');
+            animCount(document.getElementById('s3'), 12400, '+');
+        }, 600);
+
+        // ══ LANGUAGE TOGGLE ══
+        const translations = {
+            ar: {
+                eyebrow: 'منصة الصحة المجتمعية الأولى في مصر',
+                h1a: 'شارك دوائك،',
+                h1b: 'أنقِذ حياة.',
+                h1c: 'تبرّع بالدم.',
+                heroPara: 'منصة رقمية تربط الأشخاص الذين لديهم أدوية زائدة بمن يحتاجها، وتنظّم التبرع بالدم بطريقة آمنة وفعّالة — كل ذلك مجاناً وبنقرة واحدة.',
+                btn1: 'تبرّع بدوائك',
+                btn2: 'تبرّع بالدم',
+                btn3: 'ابحث عن دواء',
+                trust1: 'مجاني تماماً',
+                trust2: 'آمن ومشفّر',
+                trust3: 'نظام تقييم',
+                cardLbl: 'إحصائيات اليوم',
+                cardVal: '1,247 دواء متاح',
+                cardSub: '↑ 23 دواء جديد هذا الأسبوع',
+                s1: 'متبرع',
+                s2: 'حالة أُنقذت',
+                s3: 'مستخدم',
+                alert1: 'طلب دم عاجل — A+ · مستشفى القاهرة الكبرى',
+                alert2: 'Panadol Extra متاح — المعادي · 1.2 كم',
+                fc1t: 'متبرع قريب منك',
+                fc1s: 'O− · 2.1 كم · متاح الآن',
+                fc2t: 'Metformin 850mg',
+                fc2s: 'مصر الجديدة · 3 علب',
+            },
+            en: {
+                eyebrow: "Egypt's #1 Community Health Platform",
+                h1a: 'Share Your Medicine,',
+                h1b: 'Save Lives.',
+                h1c: 'Donate Blood.',
+                heroPara: 'A digital platform connecting people with surplus medicines to those in need, organizing blood donation safely and effectively — all free with one tap.',
+                btn1: 'Donate Medicine',
+                btn2: 'Donate Blood',
+                btn3: 'Find Medicine',
+                trust1: '100% Free',
+                trust2: 'Secure & Encrypted',
+                trust3: 'Rating System',
+                cardLbl: "Today's Stats",
+                cardVal: '1,247 Medicines Available',
+                cardSub: '↑ 23 new this week',
+                s1: 'Donors',
+                s2: 'Lives Saved',
+                s3: 'Users',
+                alert1: 'Urgent blood request — A+ · Cairo General Hospital',
+                alert2: 'Panadol Extra Available — Maadi · 1.2 km',
+                fc1t: 'Donor Near You',
+                fc1s: 'O− · 2.1 km · Available Now',
+                fc2t: 'Metformin 850mg',
+                fc2s: 'Heliopolis · 3 packs',
+            }
+        };
+
+        function toggleLang() {
+            isEn = !isEn;
+            const lang = isEn ? 'en' : 'ar';
+            const root = document.getElementById('root');
+            root.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+            document.getElementById('lang-btn').textContent = isEn ? 'AR' : 'EN';
+            const T = translations[lang];
+            const set = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+            set('t-eyebrow', T.eyebrow);
+            set('t-h1a', T.h1a);
+            set('t-h1b', T.h1b);
+            set('t-h1c', T.h1c);
+            set('t-hero-p', T.heroPara);
+            set('t-btn1', T.btn1);
+            set('t-btn2', T.btn2);
+            set('t-btn3', T.btn3);
+            set('t-trust1', T.trust1);
+            set('t-trust2', T.trust2);
+            set('t-trust3', T.trust3);
+            set('t-card-lbl', T.cardLbl);
+            set('t-card-val', T.cardVal);
+            set('t-card-sub', T.cardSub);
+            set('t-s1', T.s1);
+            set('t-s2', T.s2);
+            set('t-s3', T.s3);
+            set('t-alert1', T.alert1);
+            set('t-alert2', T.alert2);
+            set('t-fc1-t', T.fc1t);
+            set('t-fc1-s', T.fc1s);
+            set('t-fc2-t', T.fc2t);
+            set('t-fc2-s', T.fc2s);
+        }
+
+        // ══ TOAST ══
+        function toast(icon, title, sub) {
+            const c = document.getElementById('toasts');
+            const t = document.createElement('div');
+            t.className = 't-toast';
+            const colors = {
+                '✅': '#E8F5E9',
+                '⚠️': '#FFF8E1',
+                '🔒': '#FFEBEE',
+                '❌': '#FFEBEE',
+                '🎉': '#E3F2FD',
+                '💳': '#E3F2FD',
+                '⏳': '#F3E5F5'
+            };
+            const bg = colors[icon] || '#E3F2FD';
+            t.innerHTML = `<div class="toast-left" style="background:${bg}">${icon}</div><div class="toast-body"><strong>${title}</strong><span>${sub}</span></div>`;
+            c.appendChild(t);
+            setTimeout(() => {
+                t.style.cssText += 'transition:all .4s;opacity:0;transform:translateY(10px)';
+                setTimeout(() => t.remove(), 400);
+            }, 3800);
+        }
+
+        // ══ AUTO TOASTS ══
+        const autoToasts = [
+            ['🩸', 'طلب دم عاجل B−', 'مستشفى عين شمس · 4.1 كم منك'],
+            ['💊', 'دواء جديد متاح', 'Metformin 500mg · مصر الجديدة'],
+            ['⭐', 'تقييم جديد', 'أحمد م. حصل على 5 نجوم ⭐'],
+        ];
+        let ati = 0;
+        setTimeout(() => toast(...autoToasts[0]), 3000);
+        setInterval(() => {
+            ati++;
+            toast(...autoToasts[ati % autoToasts.length]);
+        }, 12000);
+    </script>
+</body>
+
+</html>
